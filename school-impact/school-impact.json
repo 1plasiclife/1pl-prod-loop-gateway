@@ -1,10 +1,10 @@
 {
   "success": true,
   "version": 1,
-  "generatedAt": "2026-12-15T04:13:29.186Z",
+  "generatedAt": "2026-12-15T15:28:42.778Z",
   "schoolYear": {
     "startYmd": "2026-08-14",
-    "endYmd": "2026-12-14",
+    "endYmd": "2026-12-15",
     "totalLbs": 455.73,
     "co2eKg": 773.35
   },
@@ -18,7 +18,7 @@
     "totalLbs": 11553.32,
     "co2eKg": 15013.17
   },
-  "co2Methodology": "EPA WARM v16",
+  "co2Methodology": "Legacy Loop estimate; public dashboard uses the separate WARM export",
   "schoolCount": 9,
   "notes": [
     "Beta data: Loop records may be reviewed or corrected, so displayed totals can change.",
