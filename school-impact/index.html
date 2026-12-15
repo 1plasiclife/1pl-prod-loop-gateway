@@ -79,6 +79,16 @@ var d=document.getElementById('details');d.textContent='';
 var title=document.createElement('strong');title.textContent='#'+rank+' · '+s.name;d.appendChild(title);
 var p=document.createElement('p');p.className='subtle';
 p.textContent=(s.kind==='school'?'School':'Business')+' · Calendar '+data.calendarYear.year+': '+(s.kind==='business'&&biz.calendarYear!==data.calendarYear.year?'Unavailable':fmt(s.calendarYearLbs,1)+' lb')+' · All time: '+fmt(s.allTimeLbs,1)+' lb';d.appendChild(p);
+var materialHeading=document.createElement('p');materialHeading.textContent='Material breakdown (lb)';materialHeading.style.fontWeight='700';d.appendChild(materialHeading);
+var m=s.materials||{}, cal=m.calendarYear, all=m.allTime;
+if(s.kind==='business'&&biz.calendarYear!==data.calendarYear.year)cal=null;
+var table=document.createElement('table');table.style.width='100%';table.style.borderCollapse='collapse';
+var head=document.createElement('tr');
+['Material','Calendar '+data.calendarYear.year,'All time'].forEach(function(v){var c=document.createElement('th');c.textContent=v;c.style.textAlign='left';c.style.padding='6px';head.appendChild(c);});table.appendChild(head);
+var keys=['GLASS','HDPE','PET','PP','PLASTIC','ALUMINUM','UNKNOWN'].filter(function(k){return (cal&&cal[k]>0)||(all&&all[k]>0);});
+keys.forEach(function(k){var tr=document.createElement('tr');[k==='UNKNOWN'?'Unspecified material':k,cal?fmt(cal[k]||0,1):'Unavailable',all?fmt(all[k]||0,1):'Unavailable'].forEach(function(v){var c=document.createElement('td');c.textContent=v;c.style.padding='6px';c.style.borderTop='1px solid #d9e5dc';tr.appendChild(c);});table.appendChild(tr);});
+if(keys.length)d.appendChild(table);
+if(!cal||!all||!keys.length){var note=document.createElement('p');note.className='subtle';note.textContent=!cal||!all?'Material detail is unavailable for one or more periods.':'No material weights recorded for these periods.';d.appendChild(note);}
 if(s.kind==='business'){
 var q=document.createElement('p');q.className='subtle';
 q.textContent=s.hasWeightRecords?'Estimated all time CO₂e: '+(s.allTimeCo2eKg===null?'Unavailable':fmt(s.allTimeCo2eKg,1)+' kg'):'No weight entries recorded yet.';d.appendChild(q);

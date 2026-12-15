@@ -42,10 +42,25 @@ jobs:
               if not math.isfinite(n) or abs(n) > limit:
                   raise ValueError("Invalid coordinate")
               return round(n, 3)
+          def material_map(item, period, total):
+              raw = (item.get("materials") or {}).get(period)
+              if not isinstance(raw, dict):
+                  return None
+              allowed = {"GLASS", "HDPE", "PET", "PP", "PLASTIC", "ALUMINUM", "UNKNOWN"}
+              if any(k not in allowed for k in raw):
+                  raise ValueError("Unexpected material")
+              clean = {k: number(v) for k, v in raw.items()}
+              return clean if abs(sum(clean.values()) - total) <= 0.15 else None
           source = fetch(os.environ["FEED_URL"])
           export = fetch(os.environ["EXPORT_URL"])
           if export.get("success") is not True or export.get("version") != 2:
               raise SystemExit("Public impact export unavailable; keeping previous snapshot")
+          school_materials = {}
+          for item in export.get("schoolMaterials", []):
+              key = " ".join(str(item.get("name", "")).casefold().split())
+              if key in school_materials:
+                  raise ValueError("Duplicate school material name")
+              school_materials[key] = item
           businesses = []
           for item in export.get("businesses", []):
               name = str(item.get("name", "")).strip()
@@ -58,6 +73,7 @@ jobs:
                   row[key] = number(item[key])
               for key in ("calendarCo2eKg", "schoolYearCo2eKg", "allTimeCo2eKg"):
                   row[key] = None if item.get(key) is None else number(item[key])
+              row["materials"] = {p: material_map(item, p, row[k]) for p, k in (("calendarYear", "calendarYearLbs"), ("allTime", "allTimeLbs"))}
               businesses.append(row)
           if not businesses or len(businesses) != int(export.get("businessCount", 0)) or len({b["name"] for b in businesses}) != len(businesses):
               raise SystemExit("Business validation failed; keeping previous snapshot")
@@ -91,6 +107,7 @@ jobs:
                   continue
               schools.append({
                   "name": name,
+                  "materials": {p: material_map(school_materials.get(" ".join(name.casefold().split()), {}), p, number(item.get(k) or 0)) for p, k in (("calendarYear", "calendarYearLbs"), ("allTime", "allTimeLbs"))},
                   "calendarYearLbs": float(item.get("calendarYearLbs") or 0),
                   "allTimeLbs": float(item.get("allTimeLbs") or 0),
                   "latitude": round(float(item["latitude"]), 3) if item.get("latitude") is not None else None,
