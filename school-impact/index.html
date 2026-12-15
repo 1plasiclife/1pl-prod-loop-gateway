@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#147a43"><title>School Impact | 1 Plastic Life</title>
+<link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<style>
+:root{--green:#168447;--deep:#103c2b;--lime:#d8f2df;--ink:#17221d;--muted:#64746b;--line:#e2eae5;--paper:#f5f8f6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:28px 22px 48px}.brand{color:var(--green);font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1{margin:.3rem 0 .45rem;color:var(--deep);font-size:clamp(2rem,4vw,3.2rem);line-height:1.08}.intro{color:var(--muted);max-width:750px;margin:0}
+.beta{margin:22px 0;padding:14px 17px;background:#fff8df;border:1px solid #f0dfa1;border-radius:12px;color:#53451b}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #153a2810}
+.metric{padding:18px 20px}.metric-label{color:var(--muted);font-size:.86rem}.metric-value{font-weight:800;font-size:1.7rem;line-height:1.2;margin-top:5px;color:var(--deep)}.metric-note{color:var(--muted);font-size:.78rem;margin-top:5px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 14px}.tab{border:1px solid var(--line);background:#fff;color:var(--deep);padding:10px 15px;border-radius:999px;font-weight:700;cursor:pointer}.tab[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.dashboard{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}.panel{padding:18px}.panel h2{margin:0 0 4px;color:var(--deep);font-size:1.2rem}.subtle{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+.school-list{display:grid;gap:8px}.school{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:11px;padding:11px 10px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;text-align:left;color:inherit;width:100%;font:inherit}.school:hover,.school:focus-visible{border-color:var(--green);outline:none;box-shadow:0 0 0 3px #16844722}.rank{width:34px;height:34px;border-radius:50%;background:var(--lime);display:grid;place-items:center;color:var(--deep);font-weight:800}.school-name{font-weight:700}.school-lbs{font-weight:800;color:var(--deep);white-space:nowrap}
+#map{height:390px;width:100%;border-radius:12px;background:#e8f2eb}.map-fallback{padding:20px;color:var(--muted)}
+.details{margin-top:16px;padding:15px 17px;background:#f5faf6;border:1px solid var(--line);border-radius:12px;min-height:90px}.details strong{color:var(--deep)}
+.method{margin-top:17px;padding:18px;background:#eaf4ed;border-radius:14px;color:#33473a}.method h2{margin:0 0 6px;color:var(--deep);font-size:1.05rem}.method p{margin:5px 0}
+.footer{margin-top:18px;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+a{color:var(--green)}.loading{padding:22px;text-align:center;color:var(--muted)}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard{grid-template-columns:1fr}#map{height:330px}}
+@media(max-width:480px){.wrap{padding:20px 14px 32px}.metrics{gap:9px}.metric{padding:14px}.metric-value{font-size:1.4rem}.panel{padding:14px}.school{grid-template-columns:36px 1fr auto;gap:8px;padding:10px 8px}.school-name{font-size:.9rem}.school-lbs{font-size:.9rem}}
+</style>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+</head>
+<body><main class="wrap">
+<div class="brand">1 Plastic Life · Public school impact</div>
+<h1>School Recycling Impact</h1>
+<p class="intro">Explore how participating schools are reducing waste and contributing to a more sustainable Los Angeles.</p>
+<div class="beta"><strong>Beta:</strong> Loop records are still being reviewed and may change. Totals are updated periodically and may not reflect same-day activity.</div>
+<section class="metrics" aria-label="Impact totals">
+<div class="card metric"><div class="metric-label" id="period-label">Calendar-year pounds diverted</div><div class="metric-value" id="period-total">Loading…</div><div class="metric-note" id="period-note">Loading school totals</div></div>
+<div class="card metric"><div class="metric-label">Schools reporting</div><div class="metric-value" id="school-count">—</div><div class="metric-note">School locations only</div></div>
+<div class="card metric"><div class="metric-label">CO₂e saved · school year</div><div class="metric-value" id="co2-school">—</div><div class="metric-note">Estimated from recorded material weights</div></div>
+<div class="card metric"><div class="metric-label">CO₂e saved · all time</div><div class="metric-value" id="co2-all">—</div><div class="metric-note">Estimated from recorded material weights</div></div>
+</section>
+<div class="controls" role="tablist" aria-label="Ranking period">
+<button class="tab" id="calendar-tab" role="tab" aria-selected="true">Calendar year</button>
+<button class="tab" id="alltime-tab" role="tab" aria-selected="false">All time</button>
+</div>
+<section class="dashboard">
+<div class="panel"><h2>All-school leaderboard</h2><p class="subtle" id="leaderboard-caption">Ranked by calendar-year pounds diverted. Select a school for details.</p>
+<div id="schools" class="school-list" aria-live="polite"><div class="loading">Loading school data…</div></div>
+<div class="details" id="details" aria-live="polite"><strong>Select a school</strong><br><span class="subtle">Its location and impact totals will appear here.</span></div></div>
+<div class="panel"><h2>Participating school locations</h2><p class="subtle">Markers show approximate school locations in East Los Angeles.</p>
+<div id="map" role="img" aria-label="Map of participating schools"></div>
+<div class="details" id="weather"><strong>Local weather</strong><br><span class="subtle">Loading current conditions for East Los Angeles…</span></div></div>
+</section>
+<section class="method"><h2>How we calculate the impact</h2>
+<p><strong>CO₂e:</strong> Greenhouse-gas savings are estimated with the U.S. EPA WARM v16 model, which compares recycling with landfilling. These are modeled estimates, not direct measurements of emissions.</p>
+<p><strong>School year:</strong> Totals follow the school-year dates shown in Loop. Calendar-year figures are shown separately. Where school-level allocation is estimated, the estimate is labeled. Loop data is reviewed and can be corrected.</p>
+</section>
+<div class="footer"><span id="updated">Data timestamp will appear here.</span><span>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span></div>
+</main>
+<script>
+(function(){
+'use strict';
+var data=null,period='calendar',map=null,layer=null;
+function fmt(n,d){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
+function setText(id,text){document.getElementById(id).textContent=text;}
+function sorted(){var rows=data.schools.slice();rows.sort(function(a,b){return (period==='alltime'?b.allTimeLbs-a.allTimeLbs:b.calendarYearLbs-a.calendarYearLbs)||a.name.localeCompare(b.name);});return rows;}
+function updateTotals(){
+var year=data.calendarYear.year;
+setText('period-label',period==='alltime'?'All-time pounds diverted':'Calendar '+year+' pounds diverted');
+setText('period-total',fmt(period==='alltime'?data.allTime.totalLbs:data.calendarYear.totalLbs,1)+' lb');
+setText('period-note',period==='alltime'?'Across participating schools':'Jan 1–Dec 31, '+year+'; totals may include labeled estimates');
+setText('school-count',fmt(data.schoolCount));
+setText('co2-school',fmt(data.schoolYear.co2eKg,0)+' kg');
+setText('co2-all',fmt(data.allTime.co2eKg,0)+' kg');
+setText('leaderboard-caption','Ranked by '+(period==='alltime'?'all-time':'calendar-year')+' pounds diverted. Select a school for details.');
+var list=document.getElementById('schools');list.textContent='';
+sorted().forEach(function(s,i){
+var b=document.createElement('button');b.type='button';b.className='school';
+var rank=document.createElement('span');rank.className='rank';rank.textContent=String(i+1);
+var name=document.createElement('span');name.className='school-name';name.textContent=s.name;
+var lbs=document.createElement('span');lbs.className='school-lbs';lbs.textContent=fmt(period==='alltime'?s.allTimeLbs:s.calendarYearLbs,1)+' lb';
+b.appendChild(rank);b.appendChild(name);b.appendChild(lbs);b.addEventListener('click',function(){showDetails(s,i+1);if(map&&s.latitude&&s.longitude)map.setView([s.latitude,s.longitude],14);});list.appendChild(b);
+});
+if(layer){layer.clearLayers();sorted().forEach(function(s,i){if(s.latitude&&s.longitude){var marker=L.circleMarker([s.latitude,s.longitude],{radius:8,weight:2,color:'#fff',fillColor:'#168447',fillOpacity:.95}).bindTooltip((i+1)+'. '+s.name+': '+fmt(period==='alltime'?s.allTimeLbs:s.calendarYearLbs,1)+' lb');marker.addTo(layer);marker.on('click',function(){showDetails(s,i+1);});}});}
+}
+function showDetails(s,rank){
+var d=document.getElementById('details');d.textContent='';
+var title=document.createElement('strong');title.textContent='#'+rank+' · '+s.name;d.appendChild(title);
+var p=document.createElement('p');p.className='subtle';p.textContent='Calendar '+data.calendarYear.year+': '+fmt(s.calendarYearLbs,1)+' lb · All time: '+fmt(s.allTimeLbs,1)+' lb';d.appendChild(p);
+}
+function initMap(){
+if(!window.L){document.getElementById('map').innerHTML='<div class="map-fallback">The map is unavailable in this browser. School rankings and totals are listed beside it.</div>';return;}
+map=L.map('map',{scrollWheelZoom:false}).setView([34.055,-118.205],12);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);layer=L.layerGroup().addTo(map);
+var pts=data.schools.filter(function(s){return s.latitude&&s.longitude;}).map(function(s){return [s.latitude,s.longitude];});if(pts.length)map.fitBounds(pts,{padding:[22,22],maxZoom:13});updateTotals();
+}
+function weather(){
+fetch('https://api.open-meteo.com/v1/forecast?latitude=34.05&longitude=-118.20&current=temperature_2m,precipitation,weather_code&temperature_unit=fahrenheit&timezone=America%2FLos_Angeles').then(function(r){if(!r.ok)throw new Error();return r.json();}).then(function(w){
+var c=w.current,code=Number(c.weather_code),label=code===0?'Clear':code<=3?'Partly cloudy':code<=48?'Cloudy or foggy':code<=67?'Rain':code<=77?'Snow':code<=82?'Showers':code<=86?'Snow showers':'Thunderstorms';
+document.getElementById('weather').textContent='';var strong=document.createElement('strong');strong.textContent='East Los Angeles weather';document.getElementById('weather').appendChild(strong);
+var p=document.createElement('p');p.className='subtle';p.textContent=fmt(c.temperature_2m,0)+'°F · '+label+(Number(c.precipitation)>0?' · '+fmt(c.precipitation,1)+' mm precipitation':'');document.getElementById('weather').appendChild(p);
+}).catch(function(){document.getElementById('weather').innerHTML='<strong>Local weather</strong><br><span class="subtle">Current weather could not be loaded.</span>';});
+}
+function load(){
+fetch('./school-impact.json?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('Data unavailable');return r.json();}).then(function(d){
+if(!d.success||!Array.isArray(d.schools)||!d.schools.length)throw new Error('No school totals yet');data=d;
+setText('updated','Loop snapshot updated '+new Date(d.generatedAt).toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'})+' PT');
+updateTotals();initMap();weather();
+}).catch(function(){document.getElementById('schools').textContent='School impact data is temporarily unavailable. Please check again shortly.';setText('period-total','Unavailable');});
+}
+document.getElementById('calendar-tab').addEventListener('click',function(){period='calendar';document.getElementById('calendar-tab').setAttribute('aria-selected','true');document.getElementById('alltime-tab').setAttribute('aria-selected','false');if(data)updateTotals();});
+document.getElementById('alltime-tab').addEventListener('click',function(){period='alltime';document.getElementById('calendar-tab').setAttribute('aria-selected','false');document.getElementById('alltime-tab').setAttribute('aria-selected','true');if(data)updateTotals();});
+load();
+})();
+</script>
+</body></html>

@@ -1,0 +1,92 @@
+{
+  "success": true,
+  "version": 1,
+  "generatedAt": "2026-12-15T04:06:49.236Z",
+  "schoolYear": {
+    "startYmd": "2026-08-14",
+    "endYmd": "2026-12-14",
+    "totalLbs": 455.73,
+    "co2eKg": 773.35
+  },
+  "calendarYear": {
+    "year": 2026,
+    "startYmd": "2026-01-01",
+    "endYmd": "2026-12-15",
+    "totalLbs": 8356.32
+  },
+  "allTime": {
+    "totalLbs": 11553.32,
+    "co2eKg": 15013.17
+  },
+  "co2Methodology": "EPA WARM v16",
+  "schoolCount": 9,
+  "notes": [
+    "Beta data: Loop records may be reviewed or corrected, so displayed totals can change.",
+    "Calendar-year totals include an estimate for Franklin source weights: 15% El Sereno, 75% Hollenbeck, and 10% Franklin."
+  ],
+  "schools": [
+    {
+      "name": "El Sereno Middle School",
+      "calendarYearLbs": 4722.31,
+      "allTimeLbs": 7919.312,
+      "latitude": 34.06,
+      "longitude": -118.173
+    },
+    {
+      "name": "Hollenbeck Middle School",
+      "calendarYearLbs": 3124.45,
+      "allTimeLbs": 3124.45,
+      "latitude": 34.036,
+      "longitude": -118.212
+    },
+    {
+      "name": "Benjamin Franklin High School",
+      "calendarYearLbs": 412.55,
+      "allTimeLbs": 412.548,
+      "latitude": 34.113,
+      "longitude": -118.199
+    },
+    {
+      "name": "Woodrow Wilson High School",
+      "calendarYearLbs": 55,
+      "allTimeLbs": 55,
+      "latitude": 34.07,
+      "longitude": -118.189
+    },
+    {
+      "name": "Abraham Lincoln Senior High School",
+      "calendarYearLbs": 14.3,
+      "allTimeLbs": 14.3,
+      "latitude": 34.073,
+      "longitude": -118.222
+    },
+    {
+      "name": "Gage Middle School",
+      "calendarYearLbs": 11.4,
+      "allTimeLbs": 11.4,
+      "latitude": 33.982,
+      "longitude": -118.223
+    },
+    {
+      "name": "Sheridan Street Elementary",
+      "calendarYearLbs": 10.31,
+      "allTimeLbs": 10.31,
+      "latitude": 34.056,
+      "longitude": -118.205
+    },
+    {
+      "name": "Solano Avenue School",
+      "calendarYearLbs": 6,
+      "allTimeLbs": 6,
+      "latitude": 34.057,
+      "longitude": -118.249
+    },
+    {
+      "name": "Murchison Street Elementary",
+      "calendarYearLbs": 0,
+      "allTimeLbs": 0,
+      "latitude": 34.062,
+      "longitude": -118.204
+    }
+  ]
+}

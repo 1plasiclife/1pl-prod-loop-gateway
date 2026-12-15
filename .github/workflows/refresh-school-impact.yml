@@ -1,0 +1,94 @@
+name: Refresh public school impact data
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-school-impact-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out website
+        uses: actions/checkout@v4
+      - name: Refresh filtered Loop snapshot
+        env:
+          FEED_URL: https://script.google.com/macros/s/AKfycbzbHiSf0paceH7Rdgt2Fe05joeS_8nn63sLT7HYFdPkWV88ZIE3BXT2tIFUeE112nJ69Q/exec?view=public_school_impact_feed%26skip_canonical_redirect=1
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          req = urllib.request.Request(os.environ["FEED_URL"], headers={"User-Agent": "1PlasticLifeSchoolImpact/1.0"})
+          with urllib.request.urlopen(req, timeout=45) as response:
+              source = json.load(response)
+          if source.get("success") is not True or not isinstance(source.get("schools"), list):
+              raise SystemExit("Loop feed did not return a valid school snapshot")
+          schools = []
+          for item in source["schools"]:
+              name = str(item.get("name", "")).strip()
+              if not name:
+                  continue
+              row = {
+                  "name": name,
+                  "calendarYearLbs": float(item.get("calendarYearLbs") or 0),
+                  "allTimeLbs": float(item.get("allTimeLbs") or 0),
+                  "latitude": round(float(item["latitude"]), 3) if item.get("latitude") is not None else None,
+                  "longitude": round(float(item["longitude"]), 3) if item.get("longitude") is not None else None,
+              }
+              schools.append(row)
+          if not schools or len(schools) != int(source.get("schoolCount") or 0):
+              raise SystemExit("School list validation failed; refusing to publish")
+          school_year = source.get("schoolYear") or {}
+          calendar_year = source.get("calendarYear") or {}
+          all_time = source.get("allTime") or {}
+          payload = {
+              "success": True,
+              "version": 1,
+              "generatedAt": source.get("generatedAt"),
+              "schoolYear": {
+                  "startYmd": school_year.get("startYmd", ""),
+                  "endYmd": school_year.get("endYmd", ""),
+                  "totalLbs": float(school_year.get("totalLbs") or 0),
+                  "co2eKg": float(school_year.get("co2eKg") or 0),
+              },
+              "calendarYear": {
+                  "year": int(calendar_year.get("year")),
+                  "startYmd": calendar_year.get("startYmd", ""),
+                  "endYmd": calendar_year.get("endYmd", ""),
+                  "totalLbs": float(calendar_year.get("totalLbs") or 0),
+              },
+              "allTime": {
+                  "totalLbs": float(all_time.get("totalLbs") or 0),
+                  "co2eKg": float(all_time.get("co2eKg") or 0),
+              },
+              "co2Methodology": str(source.get("co2Methodology") or "EPA WARM v16"),
+              "schoolCount": len(schools),
+              "notes": [
+                  "Beta data: Loop records may be reviewed or corrected, so displayed totals can change.",
+                  "Calendar-year totals include an estimate for Franklin source weights: 15% El Sereno, 75% Hollenbeck, and 10% Franklin."
+              ],
+              "schools": schools,
+          }
+          path = "school-impact/school-impact.json"
+          os.makedirs(os.path.dirname(path), exist_ok=True)
+          with open(path, "w", encoding="utf-8") as output:
+              json.dump(payload, output, ensure_ascii=False, indent=2)
+              output.write("\n")
+          PY
+      - name: Commit and publish refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add school-impact/school-impact.json
+          if git diff --cached --quiet; then
+            echo "School impact data has not changed."
+          else
+            git commit -m "Refresh public school impact data"
+            git push
+          fi
