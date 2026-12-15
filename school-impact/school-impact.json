@@ -1,7 +1,7 @@
 {
   "success": true,
   "version": 1,
-  "generatedAt": "2026-12-15T04:06:49.236Z",
+  "generatedAt": "2026-12-15T04:13:29.186Z",
   "schoolYear": {
     "startYmd": "2026-08-14",
     "endYmd": "2026-12-14",
@@ -12,7 +12,7 @@
     "year": 2026,
     "startYmd": "2026-01-01",
     "endYmd": "2026-12-15",
-    "totalLbs": 8356.32
+    "totalLbs": 8356.319999999998
   },
   "allTime": {
     "totalLbs": 11553.32,
@@ -48,8 +48,8 @@
     },
     {
       "name": "Woodrow Wilson High School",
-      "calendarYearLbs": 55,
-      "allTimeLbs": 55,
+      "calendarYearLbs": 55.0,
+      "allTimeLbs": 55.0,
       "latitude": 34.07,
       "longitude": -118.189
     },
@@ -76,15 +76,15 @@
     },
     {
       "name": "Solano Avenue School",
-      "calendarYearLbs": 6,
-      "allTimeLbs": 6,
+      "calendarYearLbs": 6.0,
+      "allTimeLbs": 6.0,
       "latitude": 34.057,
       "longitude": -118.249
     },
     {
       "name": "Murchison Street Elementary",
-      "calendarYearLbs": 0,
-      "allTimeLbs": 0,
+      "calendarYearLbs": 0.0,
+      "allTimeLbs": 0.0,
       "latitude": 34.062,
       "longitude": -118.204
     }
