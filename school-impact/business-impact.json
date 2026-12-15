@@ -1,7 +1,7 @@
 {
   "success": true,
   "version": 2,
-  "generatedAt": "2026-12-15T20:51:50.128Z",
+  "generatedAt": "2026-12-15T21:29:29.181Z",
   "status": "automatic",
   "calendarYear": 2026,
   "schoolYearStart": "2026-08-14",
@@ -24,12 +24,12 @@
       "latitude": 34.062,
       "longitude": -118.299,
       "hasWeightRecords": true,
-      "calendarYearLbs": 150.0,
-      "schoolYearLbs": 150.0,
-      "allTimeLbs": 150.0,
-      "calendarCo2eKg": 22.5,
-      "schoolYearCo2eKg": 22.5,
-      "allTimeCo2eKg": 22.5
+      "calendarYearLbs": 1921.0,
+      "schoolYearLbs": 1921.0,
+      "allTimeLbs": 1921.0,
+      "calendarCo2eKg": 754.73,
+      "schoolYearCo2eKg": 754.73,
+      "allTimeCo2eKg": 754.73
     },
     {
       "name": "No Edge booking",
@@ -48,12 +48,12 @@
       "latitude": 34.064,
       "longitude": -118.298,
       "hasWeightRecords": true,
-      "calendarYearLbs": 2371.0,
-      "schoolYearLbs": 2371.0,
-      "allTimeLbs": 2371.0,
-      "calendarCo2eKg": 355.89,
-      "schoolYearCo2eKg": 355.89,
-      "allTimeCo2eKg": 355.89
+      "calendarYearLbs": 4149.0,
+      "schoolYearLbs": 4149.0,
+      "allTimeLbs": 4149.0,
+      "calendarCo2eKg": 628.59,
+      "schoolYearCo2eKg": 628.59,
+      "allTimeCo2eKg": 628.59
     }
   ],
   "schoolWarm": {
