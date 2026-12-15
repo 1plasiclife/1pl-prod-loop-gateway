@@ -1,7 +1,7 @@
 {
   "success": true,
   "version": 2,
-  "generatedAt": "2026-12-15T21:29:29.181Z",
+  "generatedAt": "2026-12-15T21:50:14.156Z",
   "status": "automatic",
   "calendarYear": 2026,
   "schoolYearStart": "2026-08-14",
@@ -17,7 +17,11 @@
       "allTimeLbs": 0.0,
       "calendarCo2eKg": 0.0,
       "schoolYearCo2eKg": 0.0,
-      "allTimeCo2eKg": 0.0
+      "allTimeCo2eKg": 0.0,
+      "materials": {
+        "calendarYear": {},
+        "allTime": {}
+      }
     },
     {
       "name": "MOOHAN KOREAN BBQ",
@@ -29,7 +33,19 @@
       "allTimeLbs": 1921.0,
       "calendarCo2eKg": 754.73,
       "schoolYearCo2eKg": 754.73,
-      "allTimeCo2eKg": 754.73
+      "allTimeCo2eKg": 754.73,
+      "materials": {
+        "calendarYear": {
+          "GLASS": 1773.0,
+          "ALUMINUM": 103.0,
+          "HDPE": 45.0
+        },
+        "allTime": {
+          "GLASS": 1773.0,
+          "ALUMINUM": 103.0,
+          "HDPE": 45.0
+        }
+      }
     },
     {
       "name": "No Edge booking",
@@ -41,7 +57,19 @@
       "allTimeLbs": 33.3,
       "calendarCo2eKg": 43.55,
       "schoolYearCo2eKg": 43.55,
-      "allTimeCo2eKg": 43.55
+      "allTimeCo2eKg": 43.55,
+      "materials": {
+        "calendarYear": {
+          "ALUMINUM": 8.26,
+          "PLASTIC": 6.17,
+          "GLASS": 18.87
+        },
+        "allTime": {
+          "ALUMINUM": 8.26,
+          "PLASTIC": 6.17,
+          "GLASS": 18.87
+        }
+      }
     },
     {
       "name": "Quarters Korean BBQ",
@@ -53,7 +81,17 @@
       "allTimeLbs": 4149.0,
       "calendarCo2eKg": 628.59,
       "schoolYearCo2eKg": 628.59,
-      "allTimeCo2eKg": 628.59
+      "allTimeCo2eKg": 628.59,
+      "materials": {
+        "calendarYear": {
+          "GLASS": 4123.0,
+          "HDPE": 26.0
+        },
+        "allTime": {
+          "GLASS": 4123.0,
+          "HDPE": 26.0
+        }
+      }
     }
   ],
   "schoolWarm": {
