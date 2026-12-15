@@ -1,4 +1,4 @@
-name: Refresh public school impact data
+name: Refresh public school and business impact data
 
 on:
   schedule:
@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pages: write
 
 concurrency:
   group: public-school-impact-refresh
@@ -20,13 +21,67 @@ jobs:
         uses: actions/checkout@v4
       - name: Refresh filtered Loop snapshot
         env:
+          EXPORT_URL: "https://script.google.com/macros/s/AKfycbxp351N0f8xk8Q5UH3Ds8sM1q999M9s9jtZzdh6e9E8RbRSUfygkWvipr0IhA_iC-U/exec"
           FEED_URL: "https://script.google.com/macros/s/AKfycbzbHiSf0paceH7Rdgt2Fe05joeS_8nn63sLT7HYFdPkWV88ZIE3BXT2tIFUeE112nJ69Q/exec?view=public_school_impact_feed&skip_canonical_redirect=1"
         run: |
           python - <<'PY'
-          import json, os, urllib.request
-          req = urllib.request.Request(os.environ["FEED_URL"], headers={"User-Agent": "1PlasticLifeSchoolImpact/1.0"})
-          with urllib.request.urlopen(req, timeout=45) as response:
-              source = json.load(response)
+          import json, math, os, urllib.request
+          def fetch(url):
+              req = urllib.request.Request(url, headers={"User-Agent": "1PlasticLifeImpact/2.0"})
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  return json.load(response)
+          def number(value):
+              n = float(value)
+              if not math.isfinite(n) or n < 0:
+                  raise ValueError("Invalid impact number")
+              return n
+          def coordinate(value, limit):
+              if value is None:
+                  return None
+              n = float(value)
+              if not math.isfinite(n) or abs(n) > limit:
+                  raise ValueError("Invalid coordinate")
+              return round(n, 3)
+          source = fetch(os.environ["FEED_URL"])
+          export = fetch(os.environ["EXPORT_URL"])
+          if export.get("success") is not True or export.get("version") != 2:
+              raise SystemExit("Public impact export unavailable; keeping previous snapshot")
+          businesses = []
+          for item in export.get("businesses", []):
+              name = str(item.get("name", "")).strip()
+              if not name or len(name) > 160:
+                  raise SystemExit("Invalid business name")
+              row = {"name": name, "latitude": coordinate(item.get("latitude"), 90),
+                     "longitude": coordinate(item.get("longitude"), 180),
+                     "hasWeightRecords": item.get("hasWeightRecords") is True}
+              for key in ("calendarYearLbs", "schoolYearLbs", "allTimeLbs"):
+                  row[key] = number(item[key])
+              for key in ("calendarCo2eKg", "schoolYearCo2eKg", "allTimeCo2eKg"):
+                  row[key] = None if item.get(key) is None else number(item[key])
+              businesses.append(row)
+          if not businesses or len(businesses) != int(export.get("businessCount", 0)) or len({b["name"] for b in businesses}) != len(businesses):
+              raise SystemExit("Business validation failed; keeping previous snapshot")
+          warm = {}
+          for period in ("calendar", "schoolYear", "allTime"):
+              warm[period] = {k: number(export["schoolWarm"][period][k]) for k in ("kg", "unknownLbs")}
+          business_payload = {"success": True, "version": 2, "generatedAt": export["generatedAt"],
+              "status": "automatic", "calendarYear": int(export["calendarYear"]),
+              "schoolYearStart": export["schoolYearStart"], "businessCount": len(businesses),
+              "businesses": businesses, "schoolWarm": warm}
+          if len(source.get("schools", [])) == 0:
+              raise SystemExit("School feed unavailable; keeping previous snapshot")
+          def write_snapshot(path, payload):
+              try:
+                  with open(path, encoding="utf-8") as existing:
+                      old = json.load(existing)
+                  if {k:v for k,v in old.items() if k != "generatedAt"} == {k:v for k,v in payload.items() if k != "generatedAt"}:
+                      return
+              except (FileNotFoundError, ValueError):
+                  pass
+              os.makedirs(os.path.dirname(path), exist_ok=True)
+              with open(path, "w", encoding="utf-8") as output:
+                  json.dump(payload, output, ensure_ascii=False, indent=2, allow_nan=False)
+                  output.write("\n")
           if source.get("success") is not True or not isinstance(source.get("schools"), list):
               raise SystemExit("Loop feed did not return a valid school snapshot")
           schools = []
@@ -64,7 +119,7 @@ jobs:
                   "totalLbs": float(at.get("totalLbs") or 0),
                   "co2eKg": float(at.get("co2eKg") or 0),
               },
-              "co2Methodology": str(source.get("co2Methodology") or "EPA WARM v16"),
+              "co2Methodology": "Legacy Loop estimate; public dashboard uses the separate WARM export",
               "schoolCount": len(schools),
               "notes": [
                   "Beta data: Loop records may be reviewed or corrected, so displayed totals can change.",
@@ -72,20 +127,26 @@ jobs:
               ],
               "schools": schools,
           }
-          path = "school-impact/school-impact.json"
-          os.makedirs(os.path.dirname(path), exist_ok=True)
-          with open(path, "w", encoding="utf-8") as output:
-              json.dump(payload, output, ensure_ascii=False, indent=2)
-              output.write("\n")
+          write_snapshot("school-impact/school-impact.json", payload)
+          write_snapshot("school-impact/business-impact.json", business_payload)
           PY
       - name: Commit and publish refreshed data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add school-impact/school-impact.json
+          git add school-impact/school-impact.json school-impact/business-impact.json
           if git diff --cached --quiet; then
-            echo "School impact data has not changed."
+            echo "Impact data has not changed."
           else
-            git commit -m "Refresh public school impact data"
+            git commit -m "Refresh public school and business impact data"
             git push
+          fi
+      - name: Request Pages build for the latest snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + " " + .status')
+          head=$(git rev-parse HEAD)
+          if [ "$latest" != "$head built" ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
           fi

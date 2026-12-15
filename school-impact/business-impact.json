@@ -1,47 +1,73 @@
 {
   "success": true,
-  "version": 1,
-  "generatedAt": "2026-12-15T05:38:05.179Z",
+  "version": 2,
+  "generatedAt": "2026-12-15T15:24:57.919Z",
+  "status": "automatic",
   "calendarYear": 2026,
   "schoolYearStart": "2026-08-14",
-  "status": "manual_snapshot",
-  "businessCount": 3,
+  "businessCount": 4,
   "businesses": [
     {
-      "name": "Quarters Korean BBQ",
-      "latitude": 34.064,
-      "longitude": -118.298,
-      "calendarYearLbs": 2221,
-      "allTimeLbs": 2221,
-      "schoolYearLbs": 2221,
-      "calendarCo2eKg": 666.95,
-      "allTimeCo2eKg": 666.95,
-      "schoolYearCo2eKg": 666.95,
-      "hasWeightRecords": true
+      "name": "Beam & Etch",
+      "latitude": 34.141,
+      "longitude": -118,
+      "calendarYearLbs": 0,
+      "schoolYearLbs": 0,
+      "allTimeLbs": 0,
+      "calendarCo2eKg": 0,
+      "schoolYearCo2eKg": 0,
+      "allTimeCo2eKg": 0,
+      "hasWeightRecords": false
     },
     {
       "name": "MOOHAN KOREAN BBQ",
       "latitude": 34.062,
       "longitude": -118.299,
       "calendarYearLbs": 0,
-      "allTimeLbs": 0,
       "schoolYearLbs": 0,
+      "allTimeLbs": 0,
       "calendarCo2eKg": 0,
-      "allTimeCo2eKg": 0,
       "schoolYearCo2eKg": 0,
+      "allTimeCo2eKg": 0,
       "hasWeightRecords": false
     },
     {
-      "name": "Beam & Etch",
-      "latitude": 34.141,
-      "longitude": -118,
-      "calendarYearLbs": 0,
-      "allTimeLbs": 0,
-      "schoolYearLbs": 0,
-      "calendarCo2eKg": 0,
-      "allTimeCo2eKg": 0,
-      "schoolYearCo2eKg": 0,
-      "hasWeightRecords": false
+      "name": "No Edge booking",
+      "latitude": null,
+      "longitude": null,
+      "calendarYearLbs": 33.3,
+      "schoolYearLbs": 33.3,
+      "allTimeLbs": 33.3,
+      "calendarCo2eKg": 43.55,
+      "schoolYearCo2eKg": 43.55,
+      "allTimeCo2eKg": 43.55,
+      "hasWeightRecords": true
+    },
+    {
+      "name": "Quarters Korean BBQ",
+      "latitude": 34.064,
+      "longitude": -118.298,
+      "calendarYearLbs": 2221,
+      "schoolYearLbs": 2221,
+      "allTimeLbs": 2221,
+      "calendarCo2eKg": 333.39,
+      "schoolYearCo2eKg": 333.39,
+      "allTimeCo2eKg": 333.39,
+      "hasWeightRecords": true
     }
-  ]
+  ],
+  "schoolWarm": {
+    "calendar": {
+      "kg": 4759.171813999999,
+      "unknownLbs": 0
+    },
+    "schoolYear": {
+      "kg": 376.46874999999994,
+      "unknownLbs": 0
+    },
+    "allTime": {
+      "kg": 4759.171813999999,
+      "unknownLbs": 3197
+    }
+  }
 }
