@@ -1,0 +1,47 @@
+{
+  "success": true,
+  "version": 1,
+  "generatedAt": "2026-12-15T05:38:05.179Z",
+  "calendarYear": 2026,
+  "schoolYearStart": "2026-08-14",
+  "status": "manual_snapshot",
+  "businessCount": 3,
+  "businesses": [
+    {
+      "name": "Quarters Korean BBQ",
+      "latitude": 34.064,
+      "longitude": -118.298,
+      "calendarYearLbs": 2221,
+      "allTimeLbs": 2221,
+      "schoolYearLbs": 2221,
+      "calendarCo2eKg": 666.95,
+      "allTimeCo2eKg": 666.95,
+      "schoolYearCo2eKg": 666.95,
+      "hasWeightRecords": true
+    },
+    {
+      "name": "MOOHAN KOREAN BBQ",
+      "latitude": 34.062,
+      "longitude": -118.299,
+      "calendarYearLbs": 0,
+      "allTimeLbs": 0,
+      "schoolYearLbs": 0,
+      "calendarCo2eKg": 0,
+      "allTimeCo2eKg": 0,
+      "schoolYearCo2eKg": 0,
+      "hasWeightRecords": false
+    },
+    {
+      "name": "Beam & Etch",
+      "latitude": 34.141,
+      "longitude": -118,
+      "calendarYearLbs": 0,
+      "allTimeLbs": 0,
+      "schoolYearLbs": 0,
+      "calendarCo2eKg": 0,
+      "allTimeCo2eKg": 0,
+      "schoolYearCo2eKg": 0,
+      "hasWeightRecords": false
+    }
+  ]
+}
