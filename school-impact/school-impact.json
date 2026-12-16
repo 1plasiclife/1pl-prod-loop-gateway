@@ -1,7 +1,7 @@
 {
   "success": true,
   "version": 1,
-  "generatedAt": "2026-12-15T21:50:10.852Z",
+  "generatedAt": "2026-12-16T00:00:46.614Z",
   "schoolYear": {
     "startYmd": "2026-08-14",
     "endYmd": "2026-12-15",
@@ -11,7 +11,7 @@
   "calendarYear": {
     "year": 2026,
     "startYmd": "2026-01-01",
-    "endYmd": "2026-12-15",
+    "endYmd": "2026-12-16",
     "totalLbs": 8356.319999999998
   },
   "allTime": {
