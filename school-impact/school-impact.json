@@ -1,10 +1,10 @@
 {
   "success": true,
   "version": 1,
-  "generatedAt": "2026-12-24T00:00:53.295Z",
+  "generatedAt": "2026-12-24T08:00:47.744Z",
   "schoolYear": {
     "startYmd": "2026-08-14",
-    "endYmd": "2026-12-23",
+    "endYmd": "2026-12-24",
     "totalLbs": 455.73,
     "co2eKg": 773.35
   },
