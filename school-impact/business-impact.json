@@ -1,7 +1,7 @@
 {
   "success": true,
   "version": 2,
-  "generatedAt": "2026-12-27T01:03:10.406Z",
+  "generatedAt": "2026-12-27T01:16:00.837Z",
   "status": "automatic",
   "calendarYear": 2026,
   "schoolYearStart": "2026-08-14",
@@ -28,22 +28,22 @@
       "latitude": 34.062,
       "longitude": -118.299,
       "hasWeightRecords": true,
-      "calendarYearLbs": 1921.0,
-      "schoolYearLbs": 1921.0,
-      "allTimeLbs": 1921.0,
-      "calendarCo2eKg": 754.73,
-      "schoolYearCo2eKg": 754.73,
-      "allTimeCo2eKg": 754.73,
+      "calendarYearLbs": 1986.87,
+      "schoolYearLbs": 1986.87,
+      "allTimeLbs": 1986.87,
+      "calendarCo2eKg": 987.45,
+      "schoolYearCo2eKg": 987.45,
+      "allTimeCo2eKg": 987.45,
       "materials": {
         "calendarYear": {
           "GLASS": 1773.0,
-          "ALUMINUM": 103.0,
-          "HDPE": 45.0
+          "ALUMINUM": 152.47,
+          "HDPE": 61.4
         },
         "allTime": {
           "GLASS": 1773.0,
-          "ALUMINUM": 103.0,
-          "HDPE": 45.0
+          "ALUMINUM": 152.47,
+          "HDPE": 61.4
         }
       }
     },
@@ -76,20 +76,20 @@
       "latitude": 34.064,
       "longitude": -118.298,
       "hasWeightRecords": true,
-      "calendarYearLbs": 4149.0,
-      "schoolYearLbs": 4149.0,
-      "allTimeLbs": 4149.0,
-      "calendarCo2eKg": 628.59,
-      "schoolYearCo2eKg": 628.59,
-      "allTimeCo2eKg": 628.59,
+      "calendarYearLbs": 4175.0,
+      "schoolYearLbs": 4175.0,
+      "allTimeLbs": 4175.0,
+      "calendarCo2eKg": 638.73,
+      "schoolYearCo2eKg": 638.73,
+      "allTimeCo2eKg": 638.73,
       "materials": {
         "calendarYear": {
           "GLASS": 4123.0,
-          "HDPE": 26.0
+          "HDPE": 52.0
         },
         "allTime": {
           "GLASS": 4123.0,
-          "HDPE": 26.0
+          "HDPE": 52.0
         }
       }
     }
