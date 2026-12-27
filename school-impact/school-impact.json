@@ -1,22 +1,22 @@
 {
   "success": true,
   "version": 1,
-  "generatedAt": "2026-12-27T01:00:49.877Z",
+  "generatedAt": "2026-12-27T01:03:08.159Z",
   "schoolYear": {
     "startYmd": "2026-08-14",
     "endYmd": "2026-12-26",
-    "totalLbs": 609.55,
-    "co2eKg": 1122.5
+    "totalLbs": 618.13,
+    "co2eKg": 1161.32
   },
   "calendarYear": {
     "year": 2026,
     "startYmd": "2026-01-01",
     "endYmd": "2026-12-27",
-    "totalLbs": 8510.13
+    "totalLbs": 8518.71
   },
   "allTime": {
-    "totalLbs": 11707.14,
-    "co2eKg": 15711.47
+    "totalLbs": 11715.72,
+    "co2eKg": 15789.11
   },
   "co2Methodology": "Legacy Loop estimate; public dashboard uses the separate WARM export",
   "schoolCount": 9,
@@ -149,6 +149,25 @@
       "longitude": -118.223
     },
     {
+      "name": "Sheridan Street Elementary",
+      "materials": {
+        "calendarYear": {
+          "PLASTIC": 10.74,
+          "ALUMINUM": 7.15,
+          "GLASS": 1.0
+        },
+        "allTime": {
+          "PLASTIC": 10.74,
+          "ALUMINUM": 7.15,
+          "GLASS": 1.0
+        }
+      },
+      "calendarYearLbs": 18.89,
+      "allTimeLbs": 18.89,
+      "latitude": 34.056,
+      "longitude": -118.205
+    },
+    {
       "name": "Solano Avenue School",
       "materials": {
         "calendarYear": {
@@ -164,25 +183,6 @@
       "allTimeLbs": 14.04,
       "latitude": 34.057,
       "longitude": -118.249
-    },
-    {
-      "name": "Sheridan Street Elementary",
-      "materials": {
-        "calendarYear": {
-          "PLASTIC": 5.9,
-          "ALUMINUM": 3.41,
-          "GLASS": 1.0
-        },
-        "allTime": {
-          "PLASTIC": 5.9,
-          "ALUMINUM": 3.41,
-          "GLASS": 1.0
-        }
-      },
-      "calendarYearLbs": 10.31,
-      "allTimeLbs": 10.31,
-      "latitude": 34.056,
-      "longitude": -118.205
     },
     {
       "name": "Murchison Street Elementary",

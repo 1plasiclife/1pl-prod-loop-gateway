@@ -1,7 +1,7 @@
 {
   "success": true,
   "version": 2,
-  "generatedAt": "2026-12-27T01:00:52.139Z",
+  "generatedAt": "2026-12-27T01:03:10.406Z",
   "status": "automatic",
   "calendarYear": 2026,
   "schoolYearStart": "2026-08-14",
@@ -96,15 +96,15 @@
   ],
   "schoolWarm": {
     "calendar": {
-      "kg": 4933.510213999999,
+      "kg": 4952.919713999999,
       "unknownLbs": 0.0
     },
     "schoolYear": {
-      "kg": 550.80715,
+      "kg": 570.21665,
       "unknownLbs": 0.0
     },
     "allTime": {
-      "kg": 4933.510213999999,
+      "kg": 4952.919713999999,
       "unknownLbs": 3197.0
     }
   }
