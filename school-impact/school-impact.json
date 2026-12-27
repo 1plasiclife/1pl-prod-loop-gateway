@@ -1,22 +1,22 @@
 {
   "success": true,
   "version": 1,
-  "generatedAt": "2026-12-27T00:00:50.203Z",
+  "generatedAt": "2026-12-27T00:45:47.448Z",
   "schoolYear": {
     "startYmd": "2026-08-14",
     "endYmd": "2026-12-26",
-    "totalLbs": 455.73,
-    "co2eKg": 773.35
+    "totalLbs": 550.29,
+    "co2eKg": 912.63
   },
   "calendarYear": {
     "year": 2026,
     "startYmd": "2026-01-01",
     "endYmd": "2026-12-27",
-    "totalLbs": 8356.319999999998
+    "totalLbs": 8450.879999999997
   },
   "allTime": {
-    "totalLbs": 11553.32,
-    "co2eKg": 15013.17
+    "totalLbs": 11647.88,
+    "co2eKg": 15291.73
   },
   "co2Methodology": "Legacy Loop estimate; public dashboard uses the separate WARM export",
   "schoolCount": 9,
@@ -29,21 +29,21 @@
       "name": "El Sereno Middle School",
       "materials": {
         "calendarYear": {
-          "PLASTIC": 4453.68,
-          "GLASS": 18.84,
-          "ALUMINUM": 128.59,
+          "PLASTIC": 4525.33,
+          "GLASS": 34.48,
+          "ALUMINUM": 135.86,
           "HDPE": 121.2
         },
         "allTime": {
-          "PLASTIC": 4453.68,
-          "GLASS": 18.84,
-          "ALUMINUM": 128.59,
+          "PLASTIC": 4525.33,
+          "GLASS": 34.48,
+          "ALUMINUM": 135.86,
           "HDPE": 121.2,
           "UNKNOWN": 3197.0
         }
       },
-      "calendarYearLbs": 4722.31,
-      "allTimeLbs": 7919.312,
+      "calendarYearLbs": 4816.87,
+      "allTimeLbs": 8013.872,
       "latitude": 34.06,
       "longitude": -118.173
     },
