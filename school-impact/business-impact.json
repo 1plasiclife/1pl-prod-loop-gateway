@@ -1,7 +1,7 @@
 {
   "success": true,
   "version": 2,
-  "generatedAt": "2026-12-27T01:16:00.837Z",
+  "generatedAt": "2026-12-27T01:45:48.524Z",
   "status": "automatic",
   "calendarYear": 2026,
   "schoolYearStart": "2026-08-14",
@@ -28,20 +28,20 @@
       "latitude": 34.062,
       "longitude": -118.299,
       "hasWeightRecords": true,
-      "calendarYearLbs": 1986.87,
-      "schoolYearLbs": 1986.87,
-      "allTimeLbs": 1986.87,
-      "calendarCo2eKg": 987.45,
-      "schoolYearCo2eKg": 987.45,
-      "allTimeCo2eKg": 987.45,
+      "calendarYearLbs": 2574.37,
+      "schoolYearLbs": 2574.37,
+      "allTimeLbs": 2574.37,
+      "calendarCo2eKg": 1075.57,
+      "schoolYearCo2eKg": 1075.57,
+      "allTimeCo2eKg": 1075.57,
       "materials": {
         "calendarYear": {
-          "GLASS": 1773.0,
+          "GLASS": 2360.5,
           "ALUMINUM": 152.47,
           "HDPE": 61.4
         },
         "allTime": {
-          "GLASS": 1773.0,
+          "GLASS": 2360.5,
           "ALUMINUM": 152.47,
           "HDPE": 61.4
         }
