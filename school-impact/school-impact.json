@@ -1,22 +1,22 @@
 {
   "success": true,
   "version": 1,
-  "generatedAt": "2026-12-27T00:45:47.448Z",
+  "generatedAt": "2026-12-27T01:00:49.877Z",
   "schoolYear": {
     "startYmd": "2026-08-14",
     "endYmd": "2026-12-26",
-    "totalLbs": 550.29,
-    "co2eKg": 912.63
+    "totalLbs": 609.55,
+    "co2eKg": 1122.5
   },
   "calendarYear": {
     "year": 2026,
     "startYmd": "2026-01-01",
     "endYmd": "2026-12-27",
-    "totalLbs": 8450.879999999997
+    "totalLbs": 8510.13
   },
   "allTime": {
-    "totalLbs": 11647.88,
-    "co2eKg": 15291.73
+    "totalLbs": 11707.14,
+    "co2eKg": 15711.47
   },
   "co2Methodology": "Legacy Loop estimate; public dashboard uses the separate WARM export",
   "schoolCount": 9,
@@ -29,21 +29,21 @@
       "name": "El Sereno Middle School",
       "materials": {
         "calendarYear": {
-          "PLASTIC": 4525.33,
+          "PLASTIC": 4526.22,
           "GLASS": 34.48,
-          "ALUMINUM": 135.86,
-          "HDPE": 121.2
+          "ALUMINUM": 136.57,
+          "HDPE": 121.63
         },
         "allTime": {
-          "PLASTIC": 4525.33,
+          "PLASTIC": 4526.22,
           "GLASS": 34.48,
-          "ALUMINUM": 135.86,
-          "HDPE": 121.2,
+          "ALUMINUM": 136.57,
+          "HDPE": 121.63,
           "UNKNOWN": 3197.0
         }
       },
-      "calendarYearLbs": 4816.87,
-      "allTimeLbs": 8013.872,
+      "calendarYearLbs": 4818.9,
+      "allTimeLbs": 8015.903,
       "latitude": 34.06,
       "longitude": -118.173
     },
@@ -51,20 +51,20 @@
       "name": "Hollenbeck Middle School",
       "materials": {
         "calendarYear": {
-          "PLASTIC": 3075.59,
-          "ALUMINUM": 41.79,
+          "PLASTIC": 3087.65,
+          "ALUMINUM": 47.97,
           "GLASS": 6.07,
-          "HDPE": 1.01
+          "HDPE": 3.15
         },
         "allTime": {
-          "PLASTIC": 3075.59,
-          "ALUMINUM": 41.79,
+          "PLASTIC": 3087.65,
+          "ALUMINUM": 47.97,
           "GLASS": 6.07,
-          "HDPE": 1.01
+          "HDPE": 3.15
         }
       },
-      "calendarYearLbs": 3124.45,
-      "allTimeLbs": 3124.45,
+      "calendarYearLbs": 3144.84,
+      "allTimeLbs": 3144.8449999999993,
       "latitude": 34.036,
       "longitude": -118.212
     },
@@ -72,20 +72,20 @@
       "name": "Benjamin Franklin High School",
       "materials": {
         "calendarYear": {
-          "ALUMINUM": 4.54,
+          "ALUMINUM": 5.02,
           "GLASS": 0.81,
-          "PLASTIC": 407.06,
-          "HDPE": 0.13
+          "PLASTIC": 407.66,
+          "HDPE": 0.42
         },
         "allTime": {
-          "ALUMINUM": 4.54,
+          "ALUMINUM": 5.02,
           "GLASS": 0.81,
-          "PLASTIC": 407.06,
-          "HDPE": 0.13
+          "PLASTIC": 407.66,
+          "HDPE": 0.42
         }
       },
-      "calendarYearLbs": 412.55,
-      "allTimeLbs": 412.548,
+      "calendarYearLbs": 413.9,
+      "allTimeLbs": 413.9020000000009,
       "latitude": 34.113,
       "longitude": -118.199
     },
@@ -114,20 +114,20 @@
       "name": "Abraham Lincoln Senior High School",
       "materials": {
         "calendarYear": {
-          "PLASTIC": 9.1,
-          "ALUMINUM": 2.2,
+          "PLASTIC": 14.83,
+          "ALUMINUM": 7.51,
           "HDPE": 2.0,
           "GLASS": 1.0
         },
         "allTime": {
-          "PLASTIC": 9.1,
-          "ALUMINUM": 2.2,
+          "PLASTIC": 14.83,
+          "ALUMINUM": 7.51,
           "HDPE": 2.0,
           "GLASS": 1.0
         }
       },
-      "calendarYearLbs": 14.3,
-      "allTimeLbs": 14.3,
+      "calendarYearLbs": 25.34,
+      "allTimeLbs": 25.34,
       "latitude": 34.073,
       "longitude": -118.222
     },
@@ -135,18 +135,35 @@
       "name": "Gage Middle School",
       "materials": {
         "calendarYear": {
-          "PLASTIC": 7.8,
-          "ALUMINUM": 3.6
+          "PLASTIC": 16.06,
+          "ALUMINUM": 5.58
         },
         "allTime": {
-          "PLASTIC": 7.8,
-          "ALUMINUM": 3.6
+          "PLASTIC": 16.06,
+          "ALUMINUM": 5.58
         }
       },
-      "calendarYearLbs": 11.4,
-      "allTimeLbs": 11.4,
+      "calendarYearLbs": 21.64,
+      "allTimeLbs": 21.64,
       "latitude": 33.982,
       "longitude": -118.223
+    },
+    {
+      "name": "Solano Avenue School",
+      "materials": {
+        "calendarYear": {
+          "PLASTIC": 8.12,
+          "ALUMINUM": 5.92
+        },
+        "allTime": {
+          "PLASTIC": 8.12,
+          "ALUMINUM": 5.92
+        }
+      },
+      "calendarYearLbs": 14.04,
+      "allTimeLbs": 14.04,
+      "latitude": 34.057,
+      "longitude": -118.249
     },
     {
       "name": "Sheridan Street Elementary",
@@ -168,30 +185,19 @@
       "longitude": -118.205
     },
     {
-      "name": "Solano Avenue School",
-      "materials": {
-        "calendarYear": {
-          "PLASTIC": 2.5,
-          "ALUMINUM": 3.5
-        },
-        "allTime": {
-          "PLASTIC": 2.5,
-          "ALUMINUM": 3.5
-        }
-      },
-      "calendarYearLbs": 6.0,
-      "allTimeLbs": 6.0,
-      "latitude": 34.057,
-      "longitude": -118.249
-    },
-    {
       "name": "Murchison Street Elementary",
       "materials": {
-        "calendarYear": {},
-        "allTime": {}
+        "calendarYear": {
+          "PLASTIC": 4.51,
+          "ALUMINUM": 1.65
+        },
+        "allTime": {
+          "PLASTIC": 4.51,
+          "ALUMINUM": 1.65
+        }
       },
-      "calendarYearLbs": 0.0,
-      "allTimeLbs": 0.0,
+      "calendarYearLbs": 6.16,
+      "allTimeLbs": 6.16,
       "latitude": 34.062,
       "longitude": -118.204
     }
