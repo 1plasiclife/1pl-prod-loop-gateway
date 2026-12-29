@@ -24,7 +24,7 @@ h1{margin:.3rem 0 .45rem;color:var(--deep);font-size:clamp(2rem,4vw,3.2rem);line
 a{color:var(--green)}.loading{padding:22px;text-align:center;color:var(--muted)}
 @media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard{grid-template-columns:1fr}#map{height:330px}}
 @media(max-width:480px){.wrap{padding:20px 14px 32px}.metrics{gap:9px}.metric{padding:14px}.metric-value{font-size:1.4rem}.panel{padding:14px}.school{grid-template-columns:36px 1fr auto;gap:8px;padding:10px 8px}.school-name{font-size:.9rem}.school-lbs{font-size:.9rem}}
-.metrics{grid-template-columns:repeat(5,minmax(0,1fr))}.tab[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.kind{display:block;font-size:.75rem;font-weight:500;color:var(--muted)}.business .rank{background:#ffead5;color:#834512}.business .school-name{color:#834512}
+.metrics{grid-template-columns:repeat(5,minmax(0,1fr))}.tab[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}.kind{display:block;font-size:.75rem;font-weight:500;color:var(--muted)}.business .rank{background:#ffead5;color:#834512}.business .school-name{color:#834512}.event .rank{background:#e4d9fa;color:#56318b}.event .school-name{color:#56318b}.event-venue-list{display:grid;gap:6px}.event-venue-list button{padding:6px;text-align:left;cursor:pointer}.school-name{min-width:0;overflow-wrap:anywhere}.event .school-lbs{white-space:normal;text-align:right;max-width:110px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -32,43 +32,44 @@ a{color:var(--green)}.loading{padding:22px;text-align:center;color:var(--muted)}
 <body><main class="wrap">
 <div class="brand">1 Plastic Life · Public impact</div>
 <h1>Community Recycling Impact</h1>
-<p class="intro">Explore how participating schools and businesses are reducing waste and contributing to a more sustainable Los Angeles.</p>
-<div class="beta"><strong>Beta:</strong> Loop records are still being reviewed and may change. School and business totals refresh periodically from Loop.</div>
+<p class="intro">Explore how participating schools, businesses and events are reducing waste and contributing to a more sustainable Los Angeles.</p>
+<div class="beta"><strong>Beta:</strong> Loop records are still being reviewed and may change. Verified collection totals and event records refresh periodically from Loop.</div>
 <section class="metrics" aria-label="Impact totals">
-<div class="card metric"><div class="metric-label" id="period-label">Calendar-year pounds diverted</div><div class="metric-value" id="period-total">Loading…</div><div class="metric-note" id="period-note">Loading school totals</div></div>
+<div class="card metric"><div class="metric-label" id="period-label">Calendar-year pounds diverted</div><div class="metric-value" id="period-total">Loading…</div><div class="metric-note" id="period-note">Loading verified collection totals</div></div>
 <div class="card metric"><div class="metric-label">Schools</div><div class="metric-value" id="school-count">—</div><div class="metric-note">Participating school locations</div></div>
 <div class="card metric"><div class="metric-label">Businesses</div><div class="metric-value" id="business-count">—</div><div class="metric-note">Participating business locations</div></div>
-<div class="card metric"><div class="metric-label">CO₂e saved · school year</div><div class="metric-value" id="co2-school">—</div><div class="metric-note" id="co2-school-note">Estimated from recorded material weights</div></div>
-<div class="card metric"><div class="metric-label">CO₂e saved · all time</div><div class="metric-value" id="co2-all">—</div><div class="metric-note" id="co2-all-note">Estimated from recorded material weights</div></div>
+<div class="card metric"><div class="metric-label">Events</div><div class="metric-value" id="event-count">—</div><div class="metric-note">Events and demonstrations in this period</div></div><div class="card metric"><div class="metric-label">CO₂e saved · school year</div><div class="metric-value" id="co2-school">—</div><div class="metric-note" id="co2-school-note">Estimated from recorded material weights</div></div>
+<div class="card metric"><div class="metric-label">CO₂e saved · schools & businesses, all time</div><div class="metric-value" id="co2-all">—</div><div class="metric-note" id="co2-all-note">Estimated from recorded material weights</div></div>
 </section>
 <div class="controls" role="tablist" aria-label="Ranking period">
 <button class="tab" id="calendar-tab" role="tab" aria-selected="true">Calendar year</button>
 <button class="tab" id="alltime-tab" role="tab" aria-selected="false">All time</button>
 </div>
-<div class="controls" role="group" aria-label="Location type"><button class="tab" id="filter-all" aria-pressed="true">All locations</button><button class="tab" id="filter-school" aria-pressed="false">Schools</button><button class="tab" id="filter-business" aria-pressed="false">Businesses</button></div>
+<div class="controls" role="group" aria-label="Location type"><button class="tab" id="filter-all" aria-pressed="true">All locations</button><button class="tab" id="filter-school" aria-pressed="false">Schools</button><button class="tab" id="filter-business" aria-pressed="false">Businesses</button><button class="tab" id="filter-event" aria-pressed="false">Events</button></div>
 <section class="dashboard">
-<div class="panel"><h2>Schools and businesses leaderboard</h2><p class="subtle" id="leaderboard-caption">Ranked by calendar-year pounds diverted. Select a location for details.</p>
+<div class="panel"><h2>Recycling impact leaderboard</h2><p class="subtle" id="leaderboard-caption">Ranked by calendar-year pounds diverted. Select a location for details.</p>
 <div id="schools" class="school-list" aria-live="polite"><div class="loading">Loading impact data…</div></div>
-<div class="details" id="details" aria-live="polite"><strong>Select a school or business</strong><br><span class="subtle">Its location and impact totals will appear here.</span></div></div>
-<div class="panel"><h2>Participating locations</h2><p class="subtle">Green markers are schools; orange markers are businesses. Locations are approximate.</p>
-<div id="map" role="img" aria-label="Map of participating schools and businesses"></div>
+<div class="details" id="details" aria-live="polite"><strong>Select a school, business or event</strong><br><span class="subtle">Its location and impact totals will appear here.</span></div></div>
+<div class="panel"><h2>Participating locations</h2><p class="subtle">Green: schools. Orange: businesses. Purple: events. Historical events are not current pickup sites. Locations are approximate.</p>
+<div id="map" role="img" aria-label="Map of participating schools, businesses and events"></div>
 <div class="details" id="weather"><strong>Local weather</strong><br><span class="subtle">Loading current conditions for East Los Angeles…</span></div></div>
 </section>
 <section class="method"><h2>How we calculate the impact</h2>
 <p><strong>CO₂e:</strong> Estimated avoided emissions use U.S. EPA WARM v16 recycling-versus-landfill factors, in kg CO₂e. Generic plastic is treated as mixed plastics and aluminum as cans. Historical weights without material detail are excluded from the estimate. <a href="https://www.epa.gov/warm" target="_blank" rel="noopener">EPA WARM methodology</a>.</p>
-<p><strong>School year:</strong> Totals follow the school-year dates shown in Loop. Calendar-year figures are shown separately. Where school-level allocation is estimated, the estimate is labeled. Loop data is reviewed and can be corrected. School and business feeds refresh periodically. Locations without saved coordinates appear in the list only.</p>
+<p><strong>School year:</strong> School-year totals follow the school-year dates shown in Loop. Calendar-year figures are shown separately. Where school-level allocation is estimated, the estimate is labeled. Loop data is reviewed and can be corrected. The verified organization total includes historical collections, including community drop-offs and inactive partners. Location rankings retain their previously published scopes. The organization-wide total may differ from the sum of those rankings. Events without documented weights are listed without a weight. Feeds refresh periodically. Locations without saved coordinates appear in the list only.</p>
 </section>
 <div class="footer"><span id="updated">Data timestamp will appear here.</span><span>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span></div>
 </main>
 <script>
 (function(){
 'use strict';
-var data=null,biz=null,period='calendar',filter='all',map=null,layer=null;
+var data=null,biz=null,org=null,period='calendar',filter='all',map=null,layer=null;
 function fmt(n,d){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
 function setText(id,t){document.getElementById(id).textContent=t;}
 function rows(){
 var a=data.schools.map(function(s){return Object.assign({},s,{kind:'school'});});
 if(biz) a=a.concat(biz.businesses.map(function(s){return Object.assign({},s,{kind:'business'});}));
+if(org) a=a.concat(org.events.filter(function(e){return period==='alltime'||e.eventYear===data.calendarYear.year||e.calendarYearLbs>0;}).map(function(e){return Object.assign({},e,{kind:'event'});}));
 return a;
 }
 function pounds(s){if(s.kind==='business'&&period==='calendar'&&biz.calendarYear!==data.calendarYear.year)return null;return period==='alltime'?s.allTimeLbs:s.calendarYearLbs;}
@@ -76,7 +77,14 @@ function ranked(){return rows().sort(function(a,b){var x=pounds(a),y=pounds(b);r
 function hasPoint(s){return typeof s.latitude==='number'&&typeof s.longitude==='number'&&isFinite(s.latitude)&&isFinite(s.longitude);}
 function showDetails(s,rank){
 var d=document.getElementById('details');d.textContent='';
-var title=document.createElement('strong');title.textContent='#'+rank+' · '+s.name;d.appendChild(title);
+var title=document.createElement('strong');title.textContent=(pounds(s)===null?'':'#'+rank+' · ')+s.name;d.appendChild(title);
+if(s.kind==='event'){
+var info=document.createElement('p');info.className='subtle';info.textContent=[s.dateLabel,s.venue,s.publicAddress].filter(Boolean).join(' · ');d.appendChild(info);
+var ep=document.createElement('p');ep.textContent=s.allTimeLbs===null?(s.participation==='demo_confirmed'?'Recycling demonstration · weight not documented':'Completed event · weight not documented'):'Verified collection: '+fmt(s.allTimeLbs,1)+' lb';d.appendChild(ep);
+if(s.calendarYearLbs>0&&s.eventYear!==data.calendarYear.year){var n=document.createElement('p');n.className='subtle';n.textContent='Some material was weighed after the event date.';d.appendChild(n);}
+var em=s.materials&&s.materials.allTime;if(em){var ul=document.createElement('ul');Object.keys(em).filter(function(k){return em[k]>0;}).forEach(function(k){var li=document.createElement('li');li.textContent=k+': '+fmt(em[k],1)+' lb';ul.appendChild(li);});d.appendChild(ul);}
+if(!hasPoint(s)){var no=document.createElement('p');no.className='subtle';no.textContent='Map location not yet available.';d.appendChild(no);}return;
+}
 var p=document.createElement('p');p.className='subtle';
 p.textContent=(s.kind==='school'?'School':'Business')+' · Calendar '+data.calendarYear.year+': '+(s.kind==='business'&&biz.calendarYear!==data.calendarYear.year?'Unavailable':fmt(s.calendarYearLbs,1)+' lb')+' · All time: '+fmt(s.allTimeLbs,1)+' lb';d.appendChild(p);
 var materialHeading=document.createElement('p');materialHeading.textContent='Material breakdown (lb)';materialHeading.style.fontWeight='700';d.appendChild(materialHeading);
@@ -100,8 +108,12 @@ var year=data.calendarYear.year, currentBiz=biz&&biz.calendarYear===year;
 var schoolTotal=period==='alltime'?data.allTime.totalLbs:data.calendarYear.totalLbs;
 var add=biz&&(period==='alltime'||currentBiz)?biz.businesses.reduce(function(n,s){return n+(period==='alltime'?s.allTimeLbs:s.calendarYearLbs);},0):0;
 setText('period-label',period==='alltime'?'All-time pounds diverted':'Calendar '+year+' pounds diverted');
-setText('period-total',fmt(schoolTotal+add,1)+' lb');
-setText('period-note',biz&&(period==='alltime'||currentBiz)?'Schools and businesses · updated from Loop':'School totals only; business data unavailable for this period');
+var o=org&&(period==='alltime'?org.allTime:(org.calendarYear.year===year?org.calendarYear:null));
+var amount=o&&(filter==='all'?o.totalLbs:o.categories[filter]);
+setText('period-total',typeof amount==='number'?fmt(amount,1)+' lb':'Unavailable');
+setText('period-label',(period==='alltime'?'All-time':'Calendar '+year)+' '+(filter==='all'?'organization':filter==='school'?'school':filter==='business'?'business':'event')+' pounds diverted');
+setText('period-note',o?(filter==='all'?'Verified collections · includes community drop-offs':filter==='business'?'Includes historical inactive businesses':filter==='school'?'Includes verified historical school records':'Verified event collections'):'Verified aggregate temporarily unavailable; location details remain below');
+setText('event-count',org?fmt(rows().filter(function(s){return s.kind==='event';}).length):'Unavailable');
 setText('school-count',fmt(data.schoolCount));
 setText('business-count',biz?fmt(biz.businessCount):'Unavailable');
 var warm=biz&&biz.schoolWarm;
@@ -117,25 +129,27 @@ setText('co2-school-note','EPA WARM estimate · recorded material only');
 setText('co2-all-note',warm&&warm.allTime.unknownLbs>0?'EPA WARM estimate · excludes historical weights without material detail':'EPA WARM estimate · recorded material only');
 setText('leaderboard-caption','Ranked by '+(period==='alltime'?'all-time':'calendar-year')+' pounds diverted. Select a location for details.');
 var list=document.getElementById('schools');list.textContent='';
-var all=ranked();
+var all=ranked().filter(function(s){return filter==='all'||s.kind===filter;});
 all.forEach(function(s,i){
 if(filter!=='all'&&s.kind!==filter)return;
 var b=document.createElement('button');b.type='button';b.className='school '+s.kind;
-var rank=document.createElement('span');rank.className='rank';rank.textContent=String(i+1);
+var rank=document.createElement('span');rank.className='rank';rank.textContent=pounds(s)===null?'—':String(i+1);
 var name=document.createElement('span');name.className='school-name';name.textContent=s.name;
-var kind=document.createElement('span');kind.className='kind';kind.textContent=s.kind==='school'?'School':'Business';name.appendChild(kind);
-var lbs=document.createElement('span');lbs.className='school-lbs';var v=pounds(s);lbs.textContent=v===null?'Unavailable':fmt(v,1)+' lb';
+var kind=document.createElement('span');kind.className='kind';kind.textContent=s.kind==='school'?'School':s.kind==='business'?'Business':('Event · '+(s.dateLabel||''));name.appendChild(kind);
+var lbs=document.createElement('span');lbs.className='school-lbs';var v=pounds(s);lbs.textContent=v===null?(s.kind==='event'?'Not documented':'Unavailable'):fmt(v,1)+' lb';
 b.appendChild(rank);b.appendChild(name);b.appendChild(lbs);
 b.addEventListener('click',function(){showDetails(s,i+1);if(map&&hasPoint(s))map.setView([s.latitude,s.longitude],14);});list.appendChild(b);
 });
 if(!list.children.length)list.textContent='No locations available for this filter.';
-if(layer){layer.clearLayers();all.forEach(function(s,i){
+if(layer){layer.clearLayers();var eventGroups={};all.forEach(function(s,i){
 if((filter!=='all'&&s.kind!==filter)||!hasPoint(s))return;
+if(s.kind==='event'){var key=s.latitude.toFixed(5)+','+s.longitude.toFixed(5);(eventGroups[key]||(eventGroups[key]=[])).push({s:s,rank:i+1});return;}
 var v=pounds(s), marker=L.circleMarker([s.latitude,s.longitude],{radius:8,weight:2,color:'#fff',fillColor:s.kind==='school'?'#168447':'#c66a19',fillOpacity:.95});
 var label=document.createElement('span');label.textContent=(i+1)+'. '+s.name+(v===null?'':' · '+fmt(v,1)+' lb');
 marker.bindTooltip(label).addTo(layer).on('click',function(){showDetails(s,i+1);});
-});}
+});Object.keys(eventGroups).forEach(function(k){var g=eventGroups[k],s=g[0].s;var marker=L.circleMarker([s.latitude,s.longitude],{radius:g.length>1?12:8,weight:2,color:'#fff',fillColor:'#7651b4',fillOpacity:.95});var label=document.createElement('span');label.textContent=g.length>1?(s.venue||'Event venue')+' · '+g.length+' events':s.name;marker.bindTooltip(label).addTo(layer).on('click',function(){if(g.length===1){showDetails(s,g[0].rank);return;}var d=document.getElementById('details');d.textContent='';var title=document.createElement('strong');title.textContent=s.venue||'Events at this location';d.appendChild(title);var box=document.createElement('div');box.className='event-venue-list';g.forEach(function(x){var button=document.createElement('button');button.type='button';button.textContent=x.s.name+' · '+x.s.dateLabel;button.addEventListener('click',function(){showDetails(x.s,x.rank);});box.appendChild(button);});d.appendChild(box);});});}
 }
+function fitVisible(){if(!map||!data)return;var pts=rows().filter(function(s){return (filter==='all'||s.kind===filter)&&hasPoint(s);}).map(function(s){return [s.latitude,s.longitude];});if(pts.length)map.fitBounds(pts,{padding:[22,22],maxZoom:13});}
 function initMap(){
 if(!window.L){document.getElementById('map').innerHTML='<div class="map-fallback">Map unavailable. Rankings and details are listed beside it.</div>';return;}
 map=L.map('map',{scrollWheelZoom:false}).setView([34.055,-118.205],12);
@@ -151,18 +165,19 @@ var p=document.createElement('p');p.className='subtle';p.textContent=fmt(c.tempe
 }).catch(function(){document.getElementById('weather').textContent='Local weather is temporarily unavailable.';});
 }
 function getJson(path){return fetch(path+'?v='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error();return r.json();});}
-Promise.all([getJson('./school-impact.json'),getJson('./business-impact.json').catch(function(){return null;})]).then(function(v){
+Promise.all([getJson('./school-impact.json'),getJson('./business-impact.json').catch(function(){return null;}),getJson('./organization-impact.json').catch(function(){return null;})]).then(function(v){
 data=v[0];biz=v[1]&&v[1].success&&v[1].version===2&&Array.isArray(v[1].businesses)?v[1]:null;
 if(!data.success||!Array.isArray(data.schools))throw new Error();
+org=v[2]&&v[2].success===true&&v[2].version===1&&v[2].allTime&&v[2].calendarYear&&Array.isArray(v[2].events)?v[2]:null;
 function stamp(x){return new Date(x).toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'})+' PT';}
-setText('updated','Schools: '+stamp(data.generatedAt)+' · Businesses: '+(biz?stamp(biz.generatedAt):'unavailable'));
+setText('updated','Schools: '+stamp(data.generatedAt)+' · Businesses: '+(biz?stamp(biz.generatedAt):'unavailable')+' · Verified impact: '+(org?stamp(org.generatedAt):'unavailable'));
 update();initMap();weather();
 }).catch(function(){setText('schools','Impact data is temporarily unavailable.');setText('period-total','Unavailable');});
 ['calendar','alltime'].forEach(function(p){document.getElementById(p+'-tab').addEventListener('click',function(){
-period=p;['calendar','alltime'].forEach(function(q){document.getElementById(q+'-tab').setAttribute('aria-selected',String(p===q));});if(data)update();
+period=p;['calendar','alltime'].forEach(function(q){document.getElementById(q+'-tab').setAttribute('aria-selected',String(p===q));});if(data){document.getElementById('details').textContent='Select a school, business or event to see details.';update();fitVisible();}
 });});
-['all','school','business'].forEach(function(f){document.getElementById('filter-'+f).addEventListener('click',function(){
-filter=f;['all','school','business'].forEach(function(q){document.getElementById('filter-'+q).setAttribute('aria-pressed',String(f===q));});if(data)update();
+['all','school','business','event'].forEach(function(f){document.getElementById('filter-'+f).addEventListener('click',function(){
+filter=f;if(f==='event'&&period==='calendar'){period='alltime';['calendar','alltime'].forEach(function(q){document.getElementById(q+'-tab').setAttribute('aria-selected',String(period===q));});}var detail=document.getElementById('details');detail.textContent='Select a school, business or event to see details.';['all','school','business','event'].forEach(function(q){document.getElementById('filter-'+q).setAttribute('aria-pressed',String(f===q));});if(data){update();fitVisible();}
 });});
 })();
 </script>

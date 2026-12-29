@@ -1,0 +1,213 @@
+{
+  "success": true,
+  "version": 1,
+  "generatedAt": "2026-12-29T21:23:06.367Z",
+  "calendarYear": {
+    "year": 2026,
+    "totalLbs": 16416.55792,
+    "categories": {
+      "school": 8458.88792,
+      "business": 7924.37,
+      "event": 33.3,
+      "community": 0
+    }
+  },
+  "allTime": {
+    "totalLbs": 25887.29792,
+    "categories": {
+      "school": 10255.83792,
+      "business": 8780.07,
+      "event": 6204.15,
+      "community": 647.24
+    }
+  },
+  "events": [
+    {
+      "name": "Los Angeles Convention Center recycling event — September 2022",
+      "venue": "Los Angeles Convention Center",
+      "publicAddress": "1201 S Figueroa St, Los Angeles, CA",
+      "latitude": 34.04,
+      "longitude": -118.27,
+      "dateLabel": "September 2022",
+      "eventYear": 2022,
+      "participation": "completed",
+      "allTimeLbs": 1995,
+      "calendarYearLbs": 0,
+      "materials": {
+        "allTime": {
+          "GLASS": 1610,
+          "PET": 370,
+          "STYROFOAM": 7,
+          "ALUMINUM": 8
+        },
+        "calendarYear": {}
+      }
+    },
+    {
+      "name": "Green Sports Alliance / College Football Playoff",
+      "venue": "Los Angeles Convention Center",
+      "publicAddress": "1201 S Figueroa St, Los Angeles, CA",
+      "latitude": 34.04,
+      "longitude": -118.27,
+      "dateLabel": "January 7 and 10, 2023",
+      "eventYear": 2023,
+      "participation": "completed",
+      "allTimeLbs": 1320,
+      "calendarYearLbs": 0,
+      "materials": {
+        "allTime": {
+          "PET": 540,
+          "ALUMINUM": 520,
+          "GLASS": 260
+        },
+        "calendarYear": {}
+      }
+    },
+    {
+      "name": "75th Emmy Governors Galas",
+      "venue": "Los Angeles Convention Center",
+      "publicAddress": "1201 S Figueroa St, Los Angeles, CA",
+      "latitude": 34.04,
+      "longitude": -118.27,
+      "dateLabel": "January 6–15, 2024 (drop-offs Jan 8 and 16)",
+      "eventYear": 2024,
+      "participation": "completed",
+      "allTimeLbs": 200.85,
+      "calendarYearLbs": 0,
+      "materials": {
+        "allTime": {
+          "PET": 200.85
+        },
+        "calendarYear": {}
+      }
+    },
+    {
+      "name": "USC recycling event",
+      "venue": "University of Southern California",
+      "publicAddress": "Los Angeles, CA",
+      "latitude": null,
+      "longitude": null,
+      "dateLabel": "By April 18, 2024; weighed May 16",
+      "eventYear": 2024,
+      "participation": "completed",
+      "allTimeLbs": 235,
+      "calendarYearLbs": 0,
+      "materials": {
+        "allTime": {
+          "UNSPECIFIED": 235
+        },
+        "calendarYear": {}
+      }
+    },
+    {
+      "name": "76th Emmy Governors Galas",
+      "venue": "Los Angeles Convention Center",
+      "publicAddress": "1201 S Figueroa St, Los Angeles, CA",
+      "latitude": 34.04,
+      "longitude": -118.27,
+      "dateLabel": "September 7–15, 2024 (pickups September 9 and 16)",
+      "eventYear": 2024,
+      "participation": "completed",
+      "allTimeLbs": 2420,
+      "calendarYearLbs": 0,
+      "materials": {
+        "allTime": {
+          "GLASS": 1950,
+          "PET": 420,
+          "ALUMINUM": 50
+        },
+        "calendarYear": {}
+      }
+    },
+    {
+      "name": "Vegan Mac Down",
+      "venue": "Pollution Studios",
+      "publicAddress": "3239 Union Pacific Ave, Los Angeles, CA",
+      "latitude": null,
+      "longitude": null,
+      "dateLabel": "September 23, 2018",
+      "eventYear": 2018,
+      "participation": "completed",
+      "allTimeLbs": null,
+      "calendarYearLbs": null,
+      "materials": null
+    },
+    {
+      "name": "LA Reggae Vegan Fest",
+      "venue": "Woodley Park",
+      "publicAddress": "6350 Woodley Ave, Van Nuys, CA",
+      "latitude": 34.18,
+      "longitude": -118.479,
+      "dateLabel": "October 7, 2018",
+      "eventYear": 2018,
+      "participation": "completed",
+      "allTimeLbs": null,
+      "calendarYearLbs": null,
+      "materials": null
+    },
+    {
+      "name": "DisclosureFest — Mass Meditation Initiative",
+      "venue": "Los Angeles State Historic Park",
+      "publicAddress": "1245 N Spring St, Los Angeles, CA",
+      "latitude": 34.066,
+      "longitude": -118.234,
+      "dateLabel": "June 22, 2019",
+      "eventYear": 2019,
+      "participation": "completed",
+      "allTimeLbs": null,
+      "calendarYearLbs": null,
+      "materials": null
+    },
+    {
+      "name": "Venice Beach Festival",
+      "venue": "Venice Beach Boardwalk",
+      "publicAddress": "Ocean Front Walk, Venice, CA",
+      "latitude": 33.984,
+      "longitude": -118.472,
+      "dateLabel": "July 27–28, 2019",
+      "eventYear": 2019,
+      "participation": "completed",
+      "allTimeLbs": null,
+      "calendarYearLbs": null,
+      "materials": null
+    },
+    {
+      "name": "adidas × Parley Run for the Oceans",
+      "venue": "Temescal Gateway Park",
+      "publicAddress": "15601 Sunset Blvd, Pacific Palisades, CA",
+      "latitude": 34.053,
+      "longitude": -118.529,
+      "dateLabel": "June 8, 2018",
+      "eventYear": 2018,
+      "participation": "demo_confirmed",
+      "allTimeLbs": null,
+      "calendarYearLbs": null,
+      "materials": null
+    },
+    {
+      "name": "Recycling event — October 2026",
+      "venue": "",
+      "publicAddress": "",
+      "latitude": null,
+      "longitude": null,
+      "dateLabel": "October 1, 2026 weight records",
+      "eventYear": 2026,
+      "participation": "canonical_current",
+      "allTimeLbs": 33.3,
+      "calendarYearLbs": 33.3,
+      "materials": {
+        "allTime": {
+          "ALUMINUM": 8.26,
+          "PLASTIC": 6.17,
+          "GLASS": 18.87
+        },
+        "calendarYear": {
+          "ALUMINUM": 8.26,
+          "PLASTIC": 6.17,
+          "GLASS": 18.87
+        }
+      }
+    }
+  ],
+  "unlistedEventLbs": 0
+}
