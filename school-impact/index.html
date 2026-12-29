@@ -37,7 +37,7 @@ a{color:var(--green)}.loading{padding:22px;text-align:center;color:var(--muted)}
 <section class="metrics" aria-label="Impact totals">
 <div class="card metric"><div class="metric-label" id="period-label">Calendar-year pounds diverted</div><div class="metric-value" id="period-total">Loading…</div><div class="metric-note" id="period-note">Loading verified collection totals</div></div>
 <div class="card metric"><div class="metric-label">Schools</div><div class="metric-value" id="school-count">—</div><div class="metric-note">Participating school locations</div></div>
-<div class="card metric"><div class="metric-label">Businesses</div><div class="metric-value" id="business-count">—</div><div class="metric-note">Participating business locations</div></div>
+<div class="card metric"><div class="metric-label">Businesses</div><div class="metric-value" id="business-count">—</div><div class="metric-note">Listed business locations</div></div>
 <div class="card metric"><div class="metric-label">Events</div><div class="metric-value" id="event-count">—</div><div class="metric-note">Events and demonstrations in this period</div></div><div class="card metric"><div class="metric-label">CO₂e saved · school year</div><div class="metric-value" id="co2-school">—</div><div class="metric-note" id="co2-school-note">Estimated from recorded material weights</div></div>
 <div class="card metric"><div class="metric-label">CO₂e saved · schools & businesses, all time</div><div class="metric-value" id="co2-all">—</div><div class="metric-note" id="co2-all-note">Estimated from recorded material weights</div></div>
 </section>
@@ -66,9 +66,12 @@ a{color:var(--green)}.loading{padding:22px;text-align:center;color:var(--muted)}
 var data=null,biz=null,org=null,period='calendar',filter='all',map=null,layer=null;
 function fmt(n,d){return Number(n||0).toLocaleString('en-US',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});}
 function setText(id,t){document.getElementById(id).textContent=t;}
+// The legacy business export includes one source that Loop records as an event.
+// It is represented once in Events, not in the business leaderboard or CO2 estimate.
+function businessRows(){return biz?biz.businesses.filter(function(s){return String(s.name||'').trim().toLowerCase()!=='no edge booking';}):[];}
 function rows(){
 var a=data.schools.map(function(s){return Object.assign({},s,{kind:'school'});});
-if(biz) a=a.concat(biz.businesses.map(function(s){return Object.assign({},s,{kind:'business'});}));
+if(biz) a=a.concat(businessRows().map(function(s){return Object.assign({},s,{kind:'business'});}));
 if(org) a=a.concat(org.events.filter(function(e){return period==='alltime'||e.eventYear===data.calendarYear.year||e.calendarYearLbs>0;}).map(function(e){return Object.assign({},e,{kind:'event'});}));
 return a;
 }
@@ -106,7 +109,7 @@ if(!hasPoint(s)){var loc=document.createElement('p');loc.className='subtle';loc.
 function update(){
 var year=data.calendarYear.year, currentBiz=biz&&biz.calendarYear===year;
 var schoolTotal=period==='alltime'?data.allTime.totalLbs:data.calendarYear.totalLbs;
-var add=biz&&(period==='alltime'||currentBiz)?biz.businesses.reduce(function(n,s){return n+(period==='alltime'?s.allTimeLbs:s.calendarYearLbs);},0):0;
+var add=biz&&(period==='alltime'||currentBiz)?businessRows().reduce(function(n,s){return n+(period==='alltime'?s.allTimeLbs:s.calendarYearLbs);},0):0;
 setText('period-label',period==='alltime'?'All-time pounds diverted':'Calendar '+year+' pounds diverted');
 var o=org&&(period==='alltime'?org.allTime:(org.calendarYear.year===year?org.calendarYear:null));
 var amount=o&&(filter==='all'?o.totalLbs:o.categories[filter]);
@@ -115,11 +118,11 @@ setText('period-label',(period==='alltime'?'All-time':'Calendar '+year)+' '+(fil
 setText('period-note',o?(filter==='all'?'Verified collections · includes community drop-offs':filter==='business'?'Includes historical inactive businesses':filter==='school'?'Includes verified historical school records':'Verified event collections'):'Verified aggregate temporarily unavailable; location details remain below');
 setText('event-count',org?fmt(rows().filter(function(s){return s.kind==='event';}).length):'Unavailable');
 setText('school-count',fmt(data.schoolCount));
-setText('business-count',biz?fmt(biz.businessCount):'Unavailable');
+setText('business-count',biz?fmt(businessRows().length):'Unavailable');
 var warm=biz&&biz.schoolWarm;
 function warmTotal(key,field,valid){
   if(!warm||!warm[key]||!valid)return null;
-  return warm[key].kg+biz.businesses.reduce(function(n,s){return n+(s[field]===null?0:s[field]);},0);
+  return warm[key].kg+businessRows().reduce(function(n,s){return n+(s[field]===null?0:s[field]);},0);
 }
 var sy=warmTotal('schoolYear','schoolYearCo2eKg',biz&&data.schoolYear.startYmd===biz.schoolYearStart);
 var at=warmTotal('allTime','allTimeCo2eKg',!!biz);
