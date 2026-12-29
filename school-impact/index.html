@@ -38,7 +38,7 @@ a{color:var(--green)}.loading{padding:22px;text-align:center;color:var(--muted)}
 <div class="card metric"><div class="metric-label" id="period-label">Calendar-year pounds diverted</div><div class="metric-value" id="period-total">Loading…</div><div class="metric-note" id="period-note">Loading verified collection totals</div></div>
 <div class="card metric"><div class="metric-label">Schools</div><div class="metric-value" id="school-count">—</div><div class="metric-note">Participating school locations</div></div>
 <div class="card metric"><div class="metric-label">Businesses</div><div class="metric-value" id="business-count">—</div><div class="metric-note">Listed business locations</div></div>
-<div class="card metric"><div class="metric-label">Events</div><div class="metric-value" id="event-count">—</div><div class="metric-note">Events and demonstrations in this period</div></div><div class="card metric"><div class="metric-label">CO₂e saved · school year</div><div class="metric-value" id="co2-school">—</div><div class="metric-note" id="co2-school-note">Estimated from recorded material weights</div></div>
+<div class="card metric"><div class="metric-label">Events · All time</div><div class="metric-value" id="event-count">—</div><div class="metric-note" id="event-count-note">Loading events in current year</div></div><div class="card metric"><div class="metric-label">CO₂e saved · school year</div><div class="metric-value" id="co2-school">—</div><div class="metric-note" id="co2-school-note">Estimated from recorded material weights</div></div>
 <div class="card metric"><div class="metric-label">CO₂e saved · schools & businesses, all time</div><div class="metric-value" id="co2-all">—</div><div class="metric-note" id="co2-all-note">Estimated from recorded material weights</div></div>
 </section>
 <div class="controls" role="tablist" aria-label="Ranking period">
@@ -83,7 +83,7 @@ var d=document.getElementById('details');d.textContent='';
 var title=document.createElement('strong');title.textContent=(pounds(s)===null?'':'#'+rank+' · ')+s.name;d.appendChild(title);
 if(s.kind==='event'){
 var info=document.createElement('p');info.className='subtle';info.textContent=[s.dateLabel,s.venue,s.publicAddress].filter(Boolean).join(' · ');d.appendChild(info);
-var ep=document.createElement('p');ep.textContent=s.allTimeLbs===null?(s.participation==='demo_confirmed'?'Recycling demonstration · weight not documented':'Completed event · weight not documented'):'Verified collection: '+fmt(s.allTimeLbs,1)+' lb';d.appendChild(ep);
+var ep=document.createElement('p');ep.textContent=s.allTimeLbs===null?(s.participation==='demo_confirmed'?'Demonstration confirmed · weight not documented':'Participation confirmed · weight not documented'):'Verified collection: '+fmt(s.allTimeLbs,1)+' lb';d.appendChild(ep);
 if(s.calendarYearLbs>0&&s.eventYear!==data.calendarYear.year){var n=document.createElement('p');n.className='subtle';n.textContent='Some material was weighed after the event date.';d.appendChild(n);}
 var em=s.materials&&s.materials.allTime;if(em){var ul=document.createElement('ul');Object.keys(em).filter(function(k){return em[k]>0;}).forEach(function(k){var li=document.createElement('li');li.textContent=k+': '+fmt(em[k],1)+' lb';ul.appendChild(li);});d.appendChild(ul);}
 if(!hasPoint(s)){var no=document.createElement('p');no.className='subtle';no.textContent='Map location not yet available.';d.appendChild(no);}return;
@@ -116,7 +116,8 @@ var amount=o&&(filter==='all'?o.totalLbs:o.categories[filter]);
 setText('period-total',typeof amount==='number'?fmt(amount,1)+' lb':'Unavailable');
 setText('period-label',(period==='alltime'?'All-time':'Calendar '+year)+' '+(filter==='all'?'organization':filter==='school'?'school':filter==='business'?'business':'event')+' pounds diverted');
 setText('period-note',o?(filter==='all'?'Verified collections · includes community drop-offs':filter==='business'?'Includes historical inactive businesses':filter==='school'?'Includes verified historical school records':'Verified event collections'):'Verified aggregate temporarily unavailable; location details remain below');
-setText('event-count',org?fmt(rows().filter(function(s){return s.kind==='event';}).length):'Unavailable');
+setText('event-count',org?fmt(org.events.length):'Unavailable');
+setText('event-count-note',org?fmt(org.events.filter(function(e){return e.eventYear===year;}).length)+' in '+year:'Current-year event count unavailable');
 setText('school-count',fmt(data.schoolCount));
 setText('business-count',biz?fmt(businessRows().length):'Unavailable');
 var warm=biz&&biz.schoolWarm;
@@ -139,7 +140,7 @@ var b=document.createElement('button');b.type='button';b.className='school '+s.k
 var rank=document.createElement('span');rank.className='rank';rank.textContent=pounds(s)===null?'—':String(i+1);
 var name=document.createElement('span');name.className='school-name';name.textContent=s.name;
 var kind=document.createElement('span');kind.className='kind';kind.textContent=s.kind==='school'?'School':s.kind==='business'?'Business':('Event · '+(s.dateLabel||''));name.appendChild(kind);
-var lbs=document.createElement('span');lbs.className='school-lbs';var v=pounds(s);lbs.textContent=v===null?(s.kind==='event'?'Not documented':'Unavailable'):fmt(v,1)+' lb';
+var lbs=document.createElement('span');lbs.className='school-lbs';var v=pounds(s);lbs.textContent=v===null?(s.kind==='event'?'Weight not documented':'Unavailable'):fmt(v,1)+' lb';
 b.appendChild(rank);b.appendChild(name);b.appendChild(lbs);
 b.addEventListener('click',function(){showDetails(s,i+1);if(map&&hasPoint(s))map.setView([s.latitude,s.longitude],14);});list.appendChild(b);
 });
