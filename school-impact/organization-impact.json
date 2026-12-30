@@ -1,7 +1,7 @@
 {
   "success": true,
-  "version": 2,
-  "generatedAt": "2026-12-30T00:20:42.288Z",
+  "version": 3,
+  "generatedAt": "2026-12-30T00:31:22.417Z",
   "calendarYear": {
     "year": 2026,
     "totalLbs": 16416.55792,
@@ -10,6 +10,25 @@
       "business": 7924.37,
       "event": 33.3,
       "community": 0
+    },
+    "materialsByCategory": {
+      "school": {
+        "PLASTIC": 8044.85792,
+        "GLASS": 58.36,
+        "HDPE": 127.3,
+        "ALUMINUM": 228.37
+      },
+      "business": {
+        "GLASS": 7658.5,
+        "HDPE": 113.4,
+        "ALUMINUM": 152.47
+      },
+      "event": {
+        "ALUMINUM": 8.26,
+        "PLASTIC": 6.17,
+        "GLASS": 18.87
+      },
+      "community": {}
     }
   },
   "allTime": {
@@ -19,6 +38,34 @@
       "business": 8780.07,
       "event": 6204.15,
       "community": 647.24
+    },
+    "materialsByCategory": {
+      "school": {
+        "PET": 463.53,
+        "SPOONS & STRAWS": 1,
+        "ALUMINUM": 242.79,
+        "PLASTIC": 9361.85792,
+        "GLASS": 59.36,
+        "HDPE": 127.3
+      },
+      "business": {
+        "HDPE": 799.1,
+        "ALUMINUM": 202.47,
+        "PET": 120,
+        "GLASS": 7658.5
+      },
+      "event": {
+        "GLASS": 3838.87,
+        "PET": 1530.85,
+        "ALUMINUM": 586.26,
+        "UNSPECIFIED": 235,
+        "STYROFOAM": 7,
+        "PLASTIC": 6.17
+      },
+      "community": {
+        "PP": 182.24,
+        "UNSPECIFIED": 465
+      }
     }
   },
   "events": [
