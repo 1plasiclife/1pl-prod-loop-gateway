@@ -18,14 +18,16 @@ def period(p,calendar=False):
     if calendar and (not isinstance(p["year"],int) or not 2026<=p["year"]<=2100): raise ValueError("Invalid year")
 def validate(d):
     exact(d,["success","version","generatedAt","calendarYear","allTime","events","unlistedEventLbs"])
-    if d["success"] is not True or d["version"]!=1: raise ValueError("Export unavailable")
+    if d["success"] is not True or d["version"] not in (1,2): raise ValueError("Export unavailable")
     text(d["generatedAt"],40)
     period(d["allTime"]); period(d["calendarYear"],True)
     if any(d["calendarYear"]["categories"][k]>d["allTime"]["categories"][k]+0.001 for k in d["allTime"]["categories"]): raise ValueError("Calendar exceeds lifetime")
     if not isinstance(d["events"],list) or len(d["events"])>500: raise ValueError("Invalid event list")
     eventtotal=0
     for e in d["events"]:
-        exact(e,["name","venue","publicAddress","latitude","longitude","dateLabel","eventYear","participation","allTimeLbs","calendarYearLbs","materials"])
+        exact(e,["name","venue","publicAddress","latitude","longitude","dateLabel","eventYear","participation","allTimeLbs","calendarYearLbs","materials"] + (["approximateLbs"] if d["version"]==2 else []))
+        if d["version"]==2 and e["approximateLbs"] is not None:
+            if num(e["approximateLbs"])<=0 or e["allTimeLbs"] is not None: raise ValueError("Approximate weight cannot count as measured")
         for f in ["name","venue","publicAddress","dateLabel"]: text(e[f],180)
         if not e["name"] or not isinstance(e["eventYear"],int) or not 2018<=e["eventYear"]<=d["calendarYear"]["year"]: raise ValueError("Invalid event")
         if e["participation"] not in ["completed","demo_confirmed","canonical_current"]: raise ValueError("Unconfirmed event")

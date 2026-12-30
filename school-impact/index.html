@@ -189,8 +189,8 @@ function getJson(path){return fetch(path+'?v='+Date.now(),{cache:'no-store'}).th
 Promise.all([getJson('./school-impact.json'),getJson('./business-impact.json').catch(function(){return null;}),getJson('./organization-impact.json').catch(function(){return null;})]).then(function(v){
 data=v[0];biz=v[1]&&v[1].success&&v[1].version===2&&Array.isArray(v[1].businesses)?v[1]:null;
 if(!data.success||!Array.isArray(data.schools))throw new Error();
-org=v[2]&&v[2].success===true&&v[2].version===1&&v[2].allTime&&v[2].calendarYear&&Array.isArray(v[2].events)?v[2]:null;
-if(org)org=Object.assign({},org,{events:annotateHistoricalEvents(org.events)});
+org=v[2]&&v[2].success===true&&(v[2].version===1||v[2].version===2)&&v[2].allTime&&v[2].calendarYear&&Array.isArray(v[2].events)?v[2]:null;
+if(org&&org.version===1)org=Object.assign({},org,{events:annotateHistoricalEvents(org.events)});
 function stamp(x){return new Date(x).toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'})+' PT';}
 setText('updated','Schools: '+stamp(data.generatedAt)+' · Businesses: '+(biz?stamp(biz.generatedAt):'unavailable')+' · Verified impact: '+(org?stamp(org.generatedAt):'unavailable'));
 update();initMap();weather();
