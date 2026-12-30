@@ -38,8 +38,8 @@ a{color:var(--green)}.loading{padding:22px;text-align:center;color:var(--muted)}
 <div class="card metric"><div class="metric-label" id="period-label">Calendar-year pounds diverted</div><div class="metric-value" id="period-total">Loading…</div><div class="metric-note" id="period-note">Loading verified collection totals</div></div>
 <div class="card metric"><div class="metric-label">Schools</div><div class="metric-value" id="school-count">—</div><div class="metric-note">Participating school locations</div></div>
 <div class="card metric"><div class="metric-label">Businesses</div><div class="metric-value" id="business-count">—</div><div class="metric-note">Listed business locations</div></div>
-<div class="card metric"><div class="metric-label">Events · All time</div><div class="metric-value" id="event-count">—</div><div class="metric-note" id="event-count-note">Loading events in current year</div></div><div class="card metric"><div class="metric-label">CO₂e saved · school year</div><div class="metric-value" id="co2-school">—</div><div class="metric-note" id="co2-school-note">Estimated from recorded material weights</div></div>
-<div class="card metric"><div class="metric-label">CO₂e saved · schools & businesses, all time</div><div class="metric-value" id="co2-all">—</div><div class="metric-note" id="co2-all-note">Estimated from recorded material weights</div></div>
+<div class="card metric"><div class="metric-label">Events · All time</div><div class="metric-value" id="event-count">—</div><div class="metric-note" id="event-count-note">Loading events in current year</div></div><div class="card metric"><div class="metric-label" id="co2-calendar-label">CO₂e avoided · calendar year</div><div class="metric-value" id="co2-school">—</div><div class="metric-note" id="co2-school-note">Estimated from recorded material weights</div></div>
+<div class="card metric"><div class="metric-label" id="co2-lifetime-label">CO₂e avoided · all time</div><div class="metric-value" id="co2-all">—</div><div class="metric-note" id="co2-all-note">Estimated from recorded material weights</div></div>
 </section>
 <div class="controls" role="tablist" aria-label="Ranking period">
 <button class="tab" id="calendar-tab" role="tab" aria-selected="true">Calendar year</button>
@@ -55,7 +55,7 @@ a{color:var(--green)}.loading{padding:22px;text-align:center;color:var(--muted)}
 <div class="details" id="weather"><strong>Local weather</strong><br><span class="subtle">Loading current conditions for East Los Angeles…</span></div></div>
 </section>
 <section class="method"><h2>How we calculate the impact</h2>
-<p><strong>CO₂e:</strong> Estimated avoided emissions use U.S. EPA WARM v16 recycling-versus-landfill factors, in kg CO₂e. Generic plastic is treated as mixed plastics and aluminum as cans. Historical weights without material detail are excluded from the estimate. <a href="https://www.epa.gov/warm" target="_blank" rel="noopener">EPA WARM methodology</a>.</p>
+<p><strong>CO₂e:</strong> Estimated avoided emissions use U.S. EPA WARM v16 recycling-versus-landfill factors, in kg CO₂e. Aluminum is treated as beverage cans. The estimate assumes the documented materials are recycled instead of landfilled. Generic plastic uses the mixed-plastics proxy. Unspecified material, unsupported plastics, and approximate event weights are excluded. This is an estimate of avoided emissions, not a measured emissions inventory. <a href="https://www.epa.gov/warm" target="_blank" rel="noopener">EPA WARM methodology</a>.</p>
 <p><strong>School year:</strong> School-year totals follow the school-year dates shown in Loop. Calendar-year figures are shown separately. Where school-level allocation is estimated, the estimate is labeled. Loop data is reviewed and can be corrected. The verified organization total includes historical collections, including community drop-offs and inactive partners. Location rankings retain their previously published scopes. The organization-wide total may differ from the sum of those rankings. Approximate event collections are based on remembered bag counts and are excluded from verified totals, rankings and CO₂ calculations. Events without documented or approximate weights are listed without a weight. Feeds refresh periodically. Locations without saved coordinates appear in the list only.</p>
 </section>
 <div class="footer"><span id="updated">Data timestamp will appear here.</span><span>Map © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></span></div>
@@ -103,6 +103,7 @@ var info=document.createElement('p');info.className='subtle';info.textContent=[s
 var ep=document.createElement('p');var approx=approximateEventLbs(s);ep.textContent=s.allTimeLbs===null?(approx!==null?'Approximately '+fmt(approx,0)+' lb collected':(s.participation==='demo_confirmed'?'Demonstration confirmed · weight not documented':'Participation confirmed · weight not documented')):'Verified collection: '+fmt(s.allTimeLbs,1)+' lb';d.appendChild(ep);if(approx!==null){var note=document.createElement('p');note.className='subtle';note.textContent='Reconstructed from recalled bag counts; not scale-measured and not included in the verified total.';d.appendChild(note);}
 if(s.calendarYearLbs>0&&s.eventYear!==data.calendarYear.year){var n=document.createElement('p');n.className='subtle';n.textContent='Some material was weighed after the event date.';d.appendChild(n);}
 var em=s.materials&&s.materials.allTime;if(em){var ul=document.createElement('ul');Object.keys(em).filter(function(k){return em[k]>0;}).forEach(function(k){var li=document.createElement('li');li.textContent=k+': '+fmt(em[k],1)+' lb';ul.appendChild(li);});d.appendChild(ul);}
+if(em){var ec=warmMaterials(em);var ce=document.createElement('p');ce.className='subtle';ce.textContent=ec.covered>0?'Estimated CO₂e avoided: '+fmt(ec.kg,1)+' kg'+(ec.excluded>0?' · '+fmt(ec.excluded,1)+' lb excluded':''):'CO₂e estimate unavailable: material type not supported or documented.';d.appendChild(ce);}
 if(!hasPoint(s)){var no=document.createElement('p');no.className='subtle';no.textContent='Map location not yet available.';d.appendChild(no);}return;
 }
 var p=document.createElement('p');p.className='subtle';
@@ -123,6 +124,11 @@ q.textContent=s.hasWeightRecords?'Estimated all time CO₂e: '+(s.allTimeCo2eKg=
 if(!hasPoint(s)){var loc=document.createElement('p');loc.className='subtle';loc.textContent='Map location not yet available.';d.appendChild(loc);}
 }
 }
+// EPA WARM v16, Exhibit 2-2 and 6-18; (landfill minus recycling) MTCO2e/short ton × 1000 kg/2000 lb.
+var WARM_KG_PER_LB=Object.freeze({ALUMINUM:4.575,GLASS:0.15,PET:0.53,HDPE:0.39,PP:0.405,PLASTIC:0.475});
+function warmMaterials(m){var kg=0,excluded=0,covered=0;if(!m)return null;Object.keys(m).forEach(function(k){var n=m[k];if(typeof n!=='number'||!isFinite(n)||n<0)return;if(Object.prototype.hasOwnProperty.call(WARM_KG_PER_LB,k)){kg+=n*WARM_KG_PER_LB[k];covered+=n;}else excluded+=n;});return {kg:kg,excluded:excluded,covered:covered};}
+function warmScope(p,scope){if(!p||!p.materialsByCategory)return null;var m=p.materialsByCategory;var results=(scope==='all'?['school','business','event','community']:[scope]).map(function(c){return warmMaterials(m[c]);});if(results.some(function(x){return x===null;}))return null;return results.reduce(function(a,x){return {kg:a.kg+x.kg,excluded:a.excluded+x.excluded,covered:a.covered+x.covered};},{kg:0,excluded:0,covered:0});}
+function warmNote(x){return x===null?'Syncing verified material data':x.excluded>0?'EPA WARM estimate · '+fmt(x.excluded,1)+' lb without supported material excluded':'EPA WARM estimate · verified weights';}
 function update(){
 var year=data.calendarYear.year, currentBiz=biz&&biz.calendarYear===year;
 var schoolTotal=period==='alltime'?data.allTime.totalLbs:data.calendarYear.totalLbs;
@@ -137,17 +143,14 @@ setText('event-count',org?fmt(org.events.length):'Unavailable');
 setText('event-count-note',org?fmt(org.events.filter(function(e){return e.eventYear===year;}).length)+' in '+year:'Current-year event count unavailable');
 setText('school-count',fmt(data.schoolCount));
 setText('business-count',biz?fmt(businessRows().length):'Unavailable');
-var warm=biz&&biz.schoolWarm;
-function warmTotal(key,field,valid){
-  if(!warm||!warm[key]||!valid)return null;
-  return warm[key].kg+businessRows().reduce(function(n,s){return n+(s[field]===null?0:s[field]);},0);
-}
-var sy=warmTotal('schoolYear','schoolYearCo2eKg',biz&&data.schoolYear.startYmd===biz.schoolYearStart);
-var at=warmTotal('allTime','allTimeCo2eKg',!!biz);
-setText('co2-school',sy===null?'Unavailable':fmt(sy,0)+' kg');
-setText('co2-all',at===null?'Unavailable':fmt(at,0)+' kg');
-setText('co2-school-note','EPA WARM estimate · recorded material only');
-setText('co2-all-note',warm&&warm.allTime.unknownLbs>0?'EPA WARM estimate · excludes historical weights without material detail':'EPA WARM estimate · recorded material only');
+var scope=filter==='all'?'organization':filter==='school'?'schools':filter==='business'?'businesses':'events';
+var sy=warmScope(org&&org.calendarYear.year===year?org.calendarYear:null,filter),at=warmScope(org?org.allTime:null,filter);
+setText('co2-calendar-label','CO₂e avoided · '+scope+' · '+year);
+setText('co2-lifetime-label','CO₂e avoided · '+scope+' · all time');
+setText('co2-school',sy===null?'Unavailable':fmt(sy.kg,0)+' kg');
+setText('co2-all',at===null?'Unavailable':fmt(at.kg,0)+' kg');
+setText('co2-school-note',warmNote(sy));
+setText('co2-all-note',warmNote(at));
 setText('leaderboard-caption','Ranked by '+(period==='alltime'?'all-time':'calendar-year')+' pounds diverted. Select a location for details.');
 var list=document.getElementById('schools');list.textContent='';
 var all=ranked().filter(function(s){return filter==='all'||s.kind===filter;});
@@ -189,7 +192,7 @@ function getJson(path){return fetch(path+'?v='+Date.now(),{cache:'no-store'}).th
 Promise.all([getJson('./school-impact.json'),getJson('./business-impact.json').catch(function(){return null;}),getJson('./organization-impact.json').catch(function(){return null;})]).then(function(v){
 data=v[0];biz=v[1]&&v[1].success&&v[1].version===2&&Array.isArray(v[1].businesses)?v[1]:null;
 if(!data.success||!Array.isArray(data.schools))throw new Error();
-org=v[2]&&v[2].success===true&&(v[2].version===1||v[2].version===2)&&v[2].allTime&&v[2].calendarYear&&Array.isArray(v[2].events)?v[2]:null;
+org=v[2]&&v[2].success===true&&(v[2].version===1||v[2].version===2||v[2].version===3)&&v[2].allTime&&v[2].calendarYear&&Array.isArray(v[2].events)?v[2]:null;
 if(org&&org.version===1)org=Object.assign({},org,{events:annotateHistoricalEvents(org.events)});
 function stamp(x){return new Date(x).toLocaleString('en-US',{timeZone:'America/Los_Angeles',dateStyle:'medium',timeStyle:'short'})+' PT';}
 setText('updated','Schools: '+stamp(data.generatedAt)+' · Businesses: '+(biz?stamp(biz.generatedAt):'unavailable')+' · Verified impact: '+(org?stamp(org.generatedAt):'unavailable'));

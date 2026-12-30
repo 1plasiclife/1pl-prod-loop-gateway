@@ -10,23 +10,32 @@ def text(v,limit):
     return v
 def exact(v,keys):
     if not isinstance(v,dict) or set(v)!=set(keys): raise ValueError("Unexpected aggregate fields")
-def period(p,calendar=False):
-    exact(p, ["totalLbs","categories"] + (["year"] if calendar else []))
+def period(p,calendar=False,version=1):
+    exact(p, ["totalLbs","categories"] + (["year"] if calendar else []) + (["materialsByCategory"] if version==3 else []))
+    if version==3:
+        exact(p["materialsByCategory"], ["school","business","event","community"])
+        for category,materials in p["materialsByCategory"].items():
+            if not isinstance(materials,dict) or not set(materials)<=set(["GLASS","ALUMINUM","PET","HDPE","PP","PLASTIC","STYROFOAM","SPOONS & STRAWS","UNSPECIFIED"]): raise ValueError("Unexpected material breakdown")
+            if abs(sum(num(x) for x in materials.values())-num(p["categories"][category]))>0.001: raise ValueError("Material weights do not reconcile")
     exact(p["categories"], ["school","business","event","community"])
     if abs(sum(num(v) for v in p["categories"].values())-num(p["totalLbs"]))>0.001:
         raise ValueError("Category totals do not reconcile")
     if calendar and (not isinstance(p["year"],int) or not 2026<=p["year"]<=2100): raise ValueError("Invalid year")
 def validate(d):
     exact(d,["success","version","generatedAt","calendarYear","allTime","events","unlistedEventLbs"])
-    if d["success"] is not True or d["version"] not in (1,2): raise ValueError("Export unavailable")
+    if d["success"] is not True or d["version"] not in (1,2,3): raise ValueError("Export unavailable")
     text(d["generatedAt"],40)
-    period(d["allTime"]); period(d["calendarYear"],True)
+    period(d["allTime"],version=d["version"]); period(d["calendarYear"],True,d["version"])
+    if d["version"]==3:
+        for c,materials in d["calendarYear"]["materialsByCategory"].items():
+            for m,n in materials.items():
+                if n>d["allTime"]["materialsByCategory"][c].get(m,0)+0.001: raise ValueError("Calendar material exceeds lifetime")
     if any(d["calendarYear"]["categories"][k]>d["allTime"]["categories"][k]+0.001 for k in d["allTime"]["categories"]): raise ValueError("Calendar exceeds lifetime")
     if not isinstance(d["events"],list) or len(d["events"])>500: raise ValueError("Invalid event list")
     eventtotal=0
     for e in d["events"]:
-        exact(e,["name","venue","publicAddress","latitude","longitude","dateLabel","eventYear","participation","allTimeLbs","calendarYearLbs","materials"] + (["approximateLbs"] if d["version"]==2 else []))
-        if d["version"]==2 and e["approximateLbs"] is not None:
+        exact(e,["name","venue","publicAddress","latitude","longitude","dateLabel","eventYear","participation","allTimeLbs","calendarYearLbs","materials"] + (["approximateLbs"] if d["version"]>=2 else []))
+        if d["version"]>=2 and e["approximateLbs"] is not None:
             if num(e["approximateLbs"])<=0 or e["allTimeLbs"] is not None: raise ValueError("Approximate weight cannot count as measured")
         for f in ["name","venue","publicAddress","dateLabel"]: text(e[f],180)
         if not e["name"] or not isinstance(e["eventYear"],int) or not 2018<=e["eventYear"]<=d["calendarYear"]["year"]: raise ValueError("Invalid event")
