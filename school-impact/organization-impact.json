@@ -1,7 +1,7 @@
 {
   "success": true,
-  "version": 1,
-  "generatedAt": "2026-12-30T00:00:53.907Z",
+  "version": 2,
+  "generatedAt": "2026-12-30T00:20:42.288Z",
   "calendarYear": {
     "year": 2026,
     "totalLbs": 16416.55792,
@@ -32,6 +32,7 @@
       "eventYear": 2022,
       "participation": "completed",
       "allTimeLbs": 1995,
+      "approximateLbs": null,
       "calendarYearLbs": 0,
       "materials": {
         "allTime": {
@@ -53,6 +54,7 @@
       "eventYear": 2023,
       "participation": "completed",
       "allTimeLbs": 1320,
+      "approximateLbs": null,
       "calendarYearLbs": 0,
       "materials": {
         "allTime": {
@@ -73,6 +75,7 @@
       "eventYear": 2024,
       "participation": "completed",
       "allTimeLbs": 200.85,
+      "approximateLbs": null,
       "calendarYearLbs": 0,
       "materials": {
         "allTime": {
@@ -91,6 +94,7 @@
       "eventYear": 2024,
       "participation": "completed",
       "allTimeLbs": 235,
+      "approximateLbs": null,
       "calendarYearLbs": 0,
       "materials": {
         "allTime": {
@@ -109,6 +113,7 @@
       "eventYear": 2024,
       "participation": "completed",
       "allTimeLbs": 2420,
+      "approximateLbs": null,
       "calendarYearLbs": 0,
       "materials": {
         "allTime": {
@@ -129,6 +134,7 @@
       "eventYear": 2018,
       "participation": "completed",
       "allTimeLbs": null,
+      "approximateLbs": 42,
       "calendarYearLbs": null,
       "materials": null
     },
@@ -142,6 +148,7 @@
       "eventYear": 2018,
       "participation": "completed",
       "allTimeLbs": null,
+      "approximateLbs": 198,
       "calendarYearLbs": null,
       "materials": null
     },
@@ -155,6 +162,7 @@
       "eventYear": 2019,
       "participation": "completed",
       "allTimeLbs": null,
+      "approximateLbs": 385,
       "calendarYearLbs": null,
       "materials": null
     },
@@ -168,6 +176,7 @@
       "eventYear": 2019,
       "participation": "completed",
       "allTimeLbs": null,
+      "approximateLbs": 110,
       "calendarYearLbs": null,
       "materials": null
     },
@@ -181,19 +190,21 @@
       "eventYear": 2018,
       "participation": "completed",
       "allTimeLbs": null,
+      "approximateLbs": 12,
       "calendarYearLbs": null,
       "materials": null
     },
     {
       "name": "Recycling event — October 2026",
-      "venue": "",
-      "publicAddress": "",
-      "latitude": null,
-      "longitude": null,
+      "venue": "First Street Pool & Billiard Parlor",
+      "publicAddress": "1906 E 1st St, Los Angeles, CA 90033",
+      "latitude": 34.046303,
+      "longitude": -118.217256,
       "dateLabel": "October 1, 2026 weight records",
       "eventYear": 2026,
       "participation": "canonical_current",
       "allTimeLbs": 33.3,
+      "approximateLbs": null,
       "calendarYearLbs": 33.3,
       "materials": {
         "allTime": {
