@@ -1,33 +1,20 @@
 {
   "success": true,
   "version": 3,
-  "generatedAt": "2026-12-30T00:31:22.417Z",
+  "generatedAt": "2027-01-01T08:01:12.823Z",
   "calendarYear": {
-    "year": 2026,
-    "totalLbs": 16416.55792,
+    "year": 2027,
+    "totalLbs": 0,
     "categories": {
-      "school": 8458.88792,
-      "business": 7924.37,
-      "event": 33.3,
+      "school": 0,
+      "business": 0,
+      "event": 0,
       "community": 0
     },
     "materialsByCategory": {
-      "school": {
-        "PLASTIC": 8044.85792,
-        "GLASS": 58.36,
-        "HDPE": 127.3,
-        "ALUMINUM": 228.37
-      },
-      "business": {
-        "GLASS": 7658.5,
-        "HDPE": 113.4,
-        "ALUMINUM": 152.47
-      },
-      "event": {
-        "ALUMINUM": 8.26,
-        "PLASTIC": 6.17,
-        "GLASS": 18.87
-      },
+      "school": {},
+      "business": {},
+      "event": {},
       "community": {}
     }
   },
@@ -252,18 +239,14 @@
       "participation": "canonical_current",
       "allTimeLbs": 33.3,
       "approximateLbs": null,
-      "calendarYearLbs": 33.3,
+      "calendarYearLbs": 0,
       "materials": {
         "allTime": {
           "ALUMINUM": 8.26,
           "PLASTIC": 6.17,
           "GLASS": 18.87
         },
-        "calendarYear": {
-          "ALUMINUM": 8.26,
-          "PLASTIC": 6.17,
-          "GLASS": 18.87
-        }
+        "calendarYear": {}
       }
     }
   ],

@@ -1,9 +1,9 @@
 {
   "success": true,
   "version": 2,
-  "generatedAt": "2026-12-27T02:00:51.204Z",
+  "generatedAt": "2027-01-01T08:01:11.152Z",
   "status": "automatic",
-  "calendarYear": 2026,
+  "calendarYear": 2027,
   "schoolYearStart": "2026-08-14",
   "businessCount": 4,
   "businesses": [
@@ -28,18 +28,14 @@
       "latitude": 34.062,
       "longitude": -118.299,
       "hasWeightRecords": true,
-      "calendarYearLbs": 2574.37,
+      "calendarYearLbs": 0.0,
       "schoolYearLbs": 2574.37,
       "allTimeLbs": 2574.37,
-      "calendarCo2eKg": 1075.57,
+      "calendarCo2eKg": 0.0,
       "schoolYearCo2eKg": 1075.57,
       "allTimeCo2eKg": 1075.57,
       "materials": {
-        "calendarYear": {
-          "GLASS": 2360.5,
-          "ALUMINUM": 152.47,
-          "HDPE": 61.4
-        },
+        "calendarYear": {},
         "allTime": {
           "GLASS": 2360.5,
           "ALUMINUM": 152.47,
@@ -52,18 +48,14 @@
       "latitude": null,
       "longitude": null,
       "hasWeightRecords": true,
-      "calendarYearLbs": 33.3,
+      "calendarYearLbs": 0.0,
       "schoolYearLbs": 33.3,
       "allTimeLbs": 33.3,
-      "calendarCo2eKg": 43.55,
+      "calendarCo2eKg": 0.0,
       "schoolYearCo2eKg": 43.55,
       "allTimeCo2eKg": 43.55,
       "materials": {
-        "calendarYear": {
-          "ALUMINUM": 8.26,
-          "PLASTIC": 6.17,
-          "GLASS": 18.87
-        },
+        "calendarYear": {},
         "allTime": {
           "ALUMINUM": 8.26,
           "PLASTIC": 6.17,
@@ -76,17 +68,14 @@
       "latitude": 34.064,
       "longitude": -118.298,
       "hasWeightRecords": true,
-      "calendarYearLbs": 5350.0,
+      "calendarYearLbs": 0.0,
       "schoolYearLbs": 5350.0,
       "allTimeLbs": 5350.0,
-      "calendarCo2eKg": 814.98,
+      "calendarCo2eKg": 0.0,
       "schoolYearCo2eKg": 814.98,
       "allTimeCo2eKg": 814.98,
       "materials": {
-        "calendarYear": {
-          "GLASS": 5298.0,
-          "HDPE": 52.0
-        },
+        "calendarYear": {},
         "allTime": {
           "GLASS": 5298.0,
           "HDPE": 52.0
@@ -96,7 +85,7 @@
   ],
   "schoolWarm": {
     "calendar": {
-      "kg": 4952.919713999999,
+      "kg": 0.0,
       "unknownLbs": 0.0
     },
     "schoolYear": {
