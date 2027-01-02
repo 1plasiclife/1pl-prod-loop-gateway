@@ -1,17 +1,17 @@
 {
   "success": true,
   "version": 1,
-  "generatedAt": "2027-01-01T08:01:06.823Z",
+  "generatedAt": "2027-01-02T08:00:57.541Z",
   "schoolYear": {
     "startYmd": "2026-08-14",
-    "endYmd": "2027-01-01",
+    "endYmd": "2027-01-02",
     "totalLbs": 618.13,
     "co2eKg": 1161.32
   },
   "calendarYear": {
     "year": 2027,
     "startYmd": "2027-01-01",
-    "endYmd": "2027-01-01",
+    "endYmd": "2027-01-02",
     "totalLbs": 0.0
   },
   "allTime": {
